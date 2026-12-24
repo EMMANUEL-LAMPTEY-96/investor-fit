@@ -174,6 +174,13 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         if s.get("volume") is None or s.get("price") is None:
             problems.append(f"revenue stream {i + 1} needs a year-1 volume and price")
             continue
+        if float(s["volume"]) < 0 or float(s["price"]) < 0:
+            problems.append(f"revenue stream {i + 1} volume and price must not be negative")
+        for gname in ("volume_growth", "price_growth"):
+            gv = s.get(gname, 0)
+            vals = gv if isinstance(gv, (list, tuple)) else [gv]
+            if any(isinstance(v, (int, float)) and v < -1 for v in vals):
+                problems.append(f"revenue stream {i + 1} {gname} cannot be below -100%")
         streams.append({
             "currency": (s.get("currency") or a.get("currency") or "USD").upper(),
             "name": s.get("name") or f"Revenue stream {i + 1}",
@@ -196,6 +203,8 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         "amount": float(f.get("amount") or 0),
         "growth": series(f.get("growth", 0), n, "growth"),
     } for i, f in enumerate(a.get("fixed_costs") or [])]
+    if any(f["amount"] < 0 for f in a["fixed_costs"]):
+        problems.append("fixed cost amounts must not be negative")
 
     a["capex"] = [{
         "name": c.get("name") or f"Capex {i + 1}",
@@ -203,7 +212,14 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         else [float(c.get("amounts") or 0)] + [0.0] * (n - 1),
     } for i, c in enumerate(a.get("capex") or [])]
 
+    if any(any(x < 0 for x in c["amounts"]) for c in a["capex"]):
+        problems.append("capex amounts must not be negative")
     ob = {k: float((a.get("opening_balance") or {}).get(k) or 0) for k in OPENING_KEYS}
+    # Cash may be an overdraft; the other opening balances cannot be negative.
+    # (Opening equity is the balancing plug in the engine, so an opening
+    # imbalance cannot be checked here without an equity input.)
+    if any(ob[k] < 0 for k in OPENING_KEYS if k != "cash"):
+        problems.append("opening receivables, inventory, ppe_net and payables must not be negative")
     a["opening_balance"] = ob
     ed = a["existing_debt"]
     ed["balance"] = float(ed.get("balance") or 0)
@@ -217,9 +233,17 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
     nd["drawdown_year"] = max(1, int(nd.get("drawdown_year") or 1))
     if nd["grace_years"] >= nd["tenor_years"]:
         problems.append("new_debt grace_years must be shorter than tenor_years")
+    if ed["balance"] < 0 or nd["amount"] < 0:
+        problems.append("debt balances and amounts must not be negative")
+    if nd["amount"] > 0 and nd["drawdown_year"] > n:
+        problems.append(f"new_debt drawdown_year {nd['drawdown_year']} is beyond the {n}-year model horizon")
     ne = a["new_equity"]
     ne["amount"] = float(ne.get("amount") or 0)
     ne["year"] = max(1, int(ne.get("year") or 1))
+    if ne["amount"] < 0:
+        problems.append("new_equity amount must not be negative")
+    if ne["amount"] > 0 and ne["year"] > n:
+        problems.append(f"new_equity year {ne['year']} is beyond the {n}-year model horizon")
 
     a["depreciation_years"] = max(1, int(a.get("depreciation_years") or 10))
     a["existing_ppe_remaining_years"] = max(1, int(a.get("existing_ppe_remaining_years") or a["depreciation_years"]))
@@ -227,9 +251,20 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
         a[k] = float(a.get(k) or 0)
     if a["tax_rate"] > 1:
         problems.append("tax_rate should be a fraction such as 0.25, not 25")
+    if a["tax_rate"] < 0:
+        problems.append("tax_rate must not be negative")
     for r in ("interest_rate",):
         if nd[r] > 1 or ed[r] > 1:
             problems.append("interest rates should be fractions such as 0.14, not 14")
+        if nd[r] < 0 or ed[r] < 0:
+            problems.append("interest rates must not be negative")
+    for k, cap in (("receivable_days", 365), ("inventory_days", 365), ("payable_days", 730)):
+        if not 0 <= a[k] <= cap:
+            problems.append(f"{k} should be between 0 and {cap} days, got {a[k]:g}")
+    if a["minimum_dscr"] <= 0:
+        problems.append("minimum_dscr must be more than zero")
+    if a["minimum_cash"] < 0:
+        problems.append("minimum_cash must not be negative")
 
     home = (a.get("currency") or "USD").upper()
     a["currency"] = home
@@ -265,6 +300,17 @@ def normalize(raw: dict[str, Any]) -> dict[str, Any]:
 
     a["use_of_funds"] = [{"item": u.get("item") or "Item", "amount": float(u.get("amount") or 0)}
                          for u in a.get("use_of_funds") or []]
+
+    # Use of funds should account for the money raised. Only checked when the
+    # funding is in the model currency; foreign-currency amounts are not
+    # directly comparable with local-currency use-of-funds items.
+    uof_total = sum(u["amount"] for u in a["use_of_funds"])
+    if any(u["amount"] < 0 for u in a["use_of_funds"]):
+        problems.append("use_of_funds amounts must not be negative")
+    # A use-of-funds mismatch is deliberately not a hard error here: sizing
+    # the raise against the plan is a legitimate modelling step, and
+    # review.assess_projections already flags the mismatch as a finding.
+    _ = uof_total
 
     if problems:
         raise AssumptionError("; ".join(problems))

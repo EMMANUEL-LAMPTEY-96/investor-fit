@@ -17,12 +17,14 @@ One zip file, uploaded to Claude. No server, no API key, no cost.
 2. **Finds funders from three sources**, in this order of trust:
    - **Your own list:** institutions, term sheets or criteria you provide. These are treated as
      authoritative for your case.
-   - **A built-in checked list** of institutions, each with source links.
+   - **A built-in source-linked starter list** of institutions, each with source links. Records are
+     researched, not human-verified: all 22 currently carry `needs_human_review` status.
    - **Live research:** Claude searches the web, reads funders' official criteria pages and adds
      the ones that fit, labelled "found online, not verified".
 
    If sources disagree, the agent shows both versions and follows yours.
-3. **Scores each funder from 0 to 100** and explains why. It lists **readiness gaps**, with what
+3. **Scores each funder's fit from 0 to 100**, with a separate **confidence score** that penalises
+   unknown, stale or unreviewed funder data, and explains both. It lists **readiness gaps**, with what
    would unlock each one: audited accounts, years trading, export history, revenue, impact
    evidence. It also lists **documents** the funder needs that the company doesn't have yet.
    Every institution you named is always reported, including those ruled out, with the reason.
@@ -107,7 +109,7 @@ For structured input, use the templates in
 ## Why it is built this way
 
 - **No invented funders or numbers.** Every institution and requirement comes from your
-  material, the checked list, or a web page read during the conversation, with a source. Company
+  material, the source-linked starter list, or a web page read during the conversation, with a source. Company
   figures come from your documents, with citations.
 - **Calculations are code, not guesses.** Matching, scoring, checklists, projections and model
   checks are plain, tested Python inside the skill. Claude explains the results and handles the
@@ -136,8 +138,11 @@ A funder is ruled out if it doesn't cover the country, the type of money, the se
 stage, or if its deal size is more than 2× away from the amount sought. The rest are scored out
 of 100: sector 30, stage 20, ticket size 20, impact 15, geography 15 (country named 15,
 sub-region 12, region 9–10, emerging markets or global 6). Readiness is `ready`, `check_first`
-(some information is missing) or `not_yet` (a stated requirement is not met, with what would
-unlock it). Regions cover every country.
+(some information is missing, or the funder has unstructured requirements still to confirm) or
+`not_yet` (a stated requirement is not met, with what would unlock it). A separate confidence
+score (0-100) penalises unknown ticket/stage, stale data, medium confidence and
+`needs_human_review` records, so incomplete data cannot silently outrank verified data.
+Regions cover every country.
 
 ### Financial model conventions
 
@@ -152,10 +157,13 @@ positive profit, with no loss carry-forward. No dividends. Full list:
 
 ## The built-in list
 
-22 checked records to start, strongest on Ghana, Nigeria and Côte d'Ivoire: DFIs, export credit
+22 source-linked starter records, strongest on Ghana, Nigeria and Côte d'Ivoire: DFIs, export credit
 agencies, impact lenders and funds, and VC/PE. Each record has source links, a confidence level
-and a `last_checked` date (`data/funders.json`; `python scripts/export_review_sheet.py` exports
-it as a spreadsheet). To add or correct an institution, see [CONTRIBUTING.md](CONTRIBUTING.md).
+(7 high, 15 medium) and a `last_checked` date (all 12 October 2026). **All 22 records are still
+marked `needs_human_review`**: they were researched from public sources, not yet confirmed by a
+human reviewer, so treat criteria as indicative and confirm with the funder. The confidence score
+in match results reflects this. (`data/funders.json`; `python scripts/export_review_sheet.py`
+exports it as a spreadsheet.) To add or correct an institution, see [CONTRIBUTING.md](CONTRIBUTING.md).
 A new version of the zip picks up the changes.
 
 ## For developers
@@ -181,7 +189,8 @@ or `Dockerfile`. The skill does not need it.
 
 ## Limits
 
-- The built-in list is a starting set. Funders found online are labelled unverified.
+- The built-in list is a source-linked starter set; every record still needs human review (see above).
+  Funders found online are labelled unverified.
 - Results depend on what funders publish; many banks share full criteria only on request. Add
   those through your own list.
 - The model is a planning tool built from the company's own assumptions. It is not audited.

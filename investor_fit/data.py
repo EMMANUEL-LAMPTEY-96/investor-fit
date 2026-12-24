@@ -14,7 +14,7 @@ DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "funders.json"
 
 @lru_cache(maxsize=4)
 def load_funders(path: str | None = None) -> list[dict[str, Any]]:
-    """The built-in checked list (or another file in the same format)."""
+    """The built-in source-linked starter list (or another file in the same format)."""
     with open(path or DATA_FILE, encoding="utf-8") as fh:
         return json.load(fh)
 

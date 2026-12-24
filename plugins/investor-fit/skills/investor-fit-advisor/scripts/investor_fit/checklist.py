@@ -28,12 +28,28 @@ def _norm(x: Any) -> Any:
     return x.strip().lower() if isinstance(x, str) else x
 
 
+# Qualifiers that change what a document is. A tax return is not a tax
+# clearance certificate; management accounts are not audited accounts.
+_DOC_QUALIFIERS = ("clearance", "audited", "management", "signed", "certified",
+                   "registration", "incorporation", "resolution", "passport")
+
+
+def _doc_words(text: str) -> list[str]:
+    import re
+
+    return re.sub(r"[^a-z0-9 ]+", " ", str(text).lower()).split()
+
+
 def _doc_held(doc: str, held: list[str]) -> str | None:
-    want = _norm(doc)
-    words = [w for w in want.replace("/", " ").replace("(", " ").replace(")", " ").split() if len(w) > 2]
+    want = _doc_words(doc)
+    words = [w for w in want if len(w) > 2]
     for h in held:
-        hn = _norm(h)
-        if want == hn or want in hn or (words and all(w in hn for w in words)):
+        have = _doc_words(h)
+        if any(q in want and q not in have for q in _DOC_QUALIFIERS):
+            continue
+        # "accounts" alone does not satisfy an audited-accounts requirement,
+        # and a clearance requirement needs the word clearance itself.
+        if words and all(w in have for w in words):
             return h
     return None
 

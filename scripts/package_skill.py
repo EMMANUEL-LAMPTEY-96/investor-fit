@@ -3,7 +3,7 @@
 1. dist/investor-fit-advisor.zip  - upload in Claude (Customize > Skills)
 2. plugins/investor-fit/          - Claude Code plugin, listed in .claude-plugin/marketplace.json
 
-Both contain everything the agent needs (instructions, the built-in checked list, objection
+Both contain everything the agent needs (instructions, the built-in source-linked starter list, objection
 patterns, and the matching, checklist and financial-model code), so no server is required.
 Run after any change, and commit the results: python scripts/package_skill.py
 """

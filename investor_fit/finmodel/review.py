@@ -17,6 +17,7 @@ and how to fix it.
 
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from typing import Any
@@ -198,10 +199,90 @@ def _cagr(first, last, years):
     return (last / first) ** (1 / years) - 1
 
 
+_SERIES_FIELDS = ("revenue", "ebitda", "net_income", "closing_cash", "total_debt", "debt_service")
+_NON_NEGATIVE_SERIES = ("revenue", "total_debt", "debt_service")
+
+
+def _validate_projections(d: Any) -> dict[str, Any]:
+    """Reject malformed projection input with one clean, field-level message.
+
+    Series must be lists of finite numbers, all the same length as revenue
+    (or years); silently zipping a short series against revenue hides errors."""
+    if not isinstance(d, dict):
+        raise ValueError("Invalid projections: expected a JSON object with yearly series "
+                         "such as revenue, ebitda, net_income and closing_cash.")
+    problems: list[str] = []
+
+    def check_series(name, value, non_negative=False):
+        if value is None:
+            return None
+        if not isinstance(value, (list, tuple)):
+            problems.append(f"{name} must be a list of numbers, one per year")
+            return None
+        out = []
+        for i, x in enumerate(value):
+            if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+                problems.append(f"{name}[{i}] must be a finite number, got {x!r}")
+                out.append(0.0)
+            elif non_negative and x < 0:
+                problems.append(f"{name}[{i}] must not be negative, got {x}")
+                out.append(float(x))
+            else:
+                out.append(float(x))
+        return out
+
+    cleaned = dict(d)
+    lengths = {}
+    for name in _SERIES_FIELDS:
+        if name in d:
+            cleaned[name] = check_series(name, d.get(name), name in _NON_NEGATIVE_SERIES)
+            if cleaned[name] is not None:
+                lengths[name] = len(cleaned[name])
+    years = d.get("years")
+    if years is not None:
+        if not isinstance(years, (list, tuple)):
+            problems.append("years must be a list, one label per projection year")
+        else:
+            lengths["years"] = len(years)
+    if lengths:
+        expected = lengths.get("revenue", lengths.get("years", max(lengths.values())))
+        for name, n in lengths.items():
+            if n != expected:
+                problems.append(f"{name} has {n} value(s) but revenue/years has {expected}; "
+                                "every series needs one value per year")
+    hist = d.get("history") or {}
+    if not isinstance(hist, dict):
+        problems.append("history must be an object with revenue/ebitda series")
+    else:
+        cleaned_hist = dict(hist)
+        for name in ("revenue", "ebitda"):
+            if name in hist:
+                cleaned_hist[name] = check_series(f"history.{name}", hist.get(name), name == "revenue")
+        cleaned["history"] = cleaned_hist
+    ask = d.get("ask") or {}
+    if not isinstance(ask, dict):
+        problems.append("ask must be an object with amount, instrument and loan terms")
+    else:
+        for name in ("amount", "tenor_years", "interest_rate", "grace_years", "use_of_funds_total"):
+            x = ask.get(name)
+            if x is not None and (isinstance(x, bool) or not isinstance(x, (int, float))
+                                  or not math.isfinite(x) or x < 0):
+                problems.append(f"ask.{name} must be a non-negative finite number, got {x!r}")
+    min_dscr = d.get("min_dscr")
+    if min_dscr is not None and (isinstance(min_dscr, bool)
+                                 or not isinstance(min_dscr, (int, float))
+                                 or not math.isfinite(min_dscr) or min_dscr <= 0):
+        problems.append(f"min_dscr must be a positive finite number, got {min_dscr!r}")
+    if problems:
+        raise ValueError("Invalid projections: " + "; ".join(problems))
+    return cleaned
+
+
 def assess_projections(d: dict[str, Any]) -> dict[str, Any]:
     """d: years, revenue, ebitda, net_income, closing_cash, total_debt, optional debt_service,
     optional history {revenue, ebitda}, optional ask {amount, instrument, tenor_years, interest_rate,
     grace_years, use_of_funds_total}, optional min_dscr (default 1.25)."""
+    d = _validate_projections(d)
     f: list[dict] = []
     years = d.get("years") or []
     n = len(d.get("revenue") or [])

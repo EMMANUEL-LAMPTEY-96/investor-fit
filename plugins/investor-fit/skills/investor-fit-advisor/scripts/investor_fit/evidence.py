@@ -175,7 +175,35 @@ def check(data: dict[str, Any]) -> dict[str, Any]:
             add("high", "inconsistent", f"Gross profit does not add up in {p}", ev.source("gross_profit", p),
                 f"Revenue {rev:,.0f} − direct costs {cogs:,.0f} = {rev - cogs:,.0f}, but gross profit is {gp:,.0f}.",
                 "Which figure is right? Are some direct costs shown elsewhere?")
+        # Full income-statement identity chain. Each link is checked only when all its
+        # inputs are present, so other income/exceptional items surface as a question,
+        # not a silent pass. Implied EBITDA/EBIT are used when not reported directly.
+        opex, ebitda, depr = g("operating_expenses"), g("ebitda"), g("depreciation")
+        ebit, intr = g("ebit"), g("interest")
+        if gp is not None and opex is not None and ebitda is not None and not close(gp - opex, ebitda):
+            add("high", "inconsistent", f"EBITDA does not add up in {p}", ev.source("ebitda", p),
+                f"Gross profit {gp:,.0f} \u2212 operating expenses {opex:,.0f} = {gp - opex:,.0f}, but EBITDA is {ebitda:,.0f}.",
+                "Which figure is right? Is other income included in EBITDA, or are some operating costs shown elsewhere?")
+        implied_ebitda = ebitda if ebitda is not None else (gp - opex if None not in (gp, opex) else None)
+        if implied_ebitda is not None and depr is not None and ebit is not None and not close(implied_ebitda - depr, ebit):
+            add("high", "inconsistent", f"EBIT does not add up in {p}", ev.source("ebit", p),
+                f"EBITDA {implied_ebitda:,.0f} \u2212 depreciation {depr:,.0f} = {implied_ebitda - depr:,.0f}, but EBIT is {ebit:,.0f}.",
+                "Which figure is right? Is amortisation or another charge between EBITDA and EBIT?")
+        implied_ebit = ebit if ebit is not None else (
+            implied_ebitda - depr if None not in (implied_ebitda, depr) else None)
         pbt, tax, ni = g("profit_before_tax"), g("tax"), g("net_income")
+        if implied_ebit is not None and intr is not None and pbt is not None and not close(implied_ebit - intr, pbt):
+            add("high", "inconsistent", f"Profit before tax does not add up in {p}",
+                ev.source("profit_before_tax", p),
+                f"EBIT {implied_ebit:,.0f} \u2212 interest {intr:,.0f} = {implied_ebit - intr:,.0f}, but profit before tax is {pbt:,.0f}.",
+                "Which figure is right? Is there other income, an exceptional item, or a copied interest figure?")
+        cfo, cfi, cff = g("cfo"), g("cfi"), g("cff")
+        if None not in (cfo, cfi, cff, g("net_change_in_cash")) and not close(cfo + cfi + cff, g("net_change_in_cash")):
+            add("high", "inconsistent", f"Cash-flow sections do not add up in {p}",
+                ev.source("net_change_in_cash", p),
+                f"Operating {cfo:,.0f} + investing {cfi:,.0f} + financing {cff:,.0f} = {cfo + cfi + cff:,.0f}, "
+                f"but the net change in cash is {g('net_change_in_cash'):,.0f}.",
+                "Which section is wrong, or is an exchange-rate effect on cash shown separately?")
         if None not in (pbt, tax, ni) and not close(pbt - tax, ni):
             add("medium", "inconsistent", f"Net profit does not equal profit before tax minus tax in {p}",
                 ev.source("net_income", p), f"{pbt:,.0f} − {tax:,.0f} ≠ {ni:,.0f}.",
@@ -212,6 +240,43 @@ def check(data: dict[str, Any]) -> dict[str, Any]:
                 add("medium", "inconsistent", f"Equity movement in {b_} is not explained", f"{a_}→{b_}",
                     f"Expected {expected:,.0f} (opening equity + profit − dividends + new shares), found {e1:,.0f}.",
                     "Were there dividends, new shares, revaluations or prior-year adjustments?")
+
+    for a_, b_ in zip(hist, hist[1:]):
+        i0, i1 = ev.get("interest", a_), ev.get("interest", b_)
+        d0, d1 = ev.get("total_debt", a_), ev.get("total_debt", b_)
+        if i0 is not None and i1 is not None and i0 == i1 and i1 != 0 and d0 and d1 \
+                and abs(d1 / d0 - 1) > 0.2:
+            add("medium", "implausible", f"Interest in {b_} is identical to {a_} while debt moved",
+                ev.source("interest", b_),
+                f"Interest is {i1:,.0f} in both years, but debt moved from {d0:,.0f} to {d1:,.0f} ({d1 / d0 - 1:+.0%}).",
+                "Was the interest figure copied from last year? What are the actual loan rates and balances?")
+        # Cost reclassification: costs moved between COGS and operating expenses
+        # push gross margin and the operating-expense ratio the same way (both up
+        # for COGS -> opex, both down for opex -> COGS) while EBITDA margin, which
+        # is unaffected by the classification, barely moves.
+        def _ratios(p):
+            rev = ev.get("revenue", p)
+            if not rev:
+                return None
+            cogs = ev.get("cogs", p)
+            gp = ev.get("gross_profit", p)
+            opex = ev.get("operating_expenses", p)
+            if opex is None or (cogs is None and gp is None):
+                return None
+            gm = gp / rev if gp is not None else 1 - cogs / rev
+            return gm, opex / rev, gm - opex / rev
+        ra, rb = _ratios(a_), _ratios(b_)
+        if ra and rb:
+            gm_swing, opex_swing, ebitda_swing = rb[0] - ra[0], rb[1] - ra[1], rb[2] - ra[2]
+            if abs(gm_swing) > 0.08 and abs(opex_swing) > 0.08 \
+                    and (gm_swing > 0) == (opex_swing > 0) and abs(ebitda_swing) < 0.03:
+                add("medium", "implausible", f"Cost classification may have changed in {b_}",
+                    f"{a_}\u2192{b_}",
+                    f"Gross margin moved {gm_swing * 100:+.0f} points and operating expenses "
+                    f"{opex_swing * 100:+.0f} points of revenue, while EBITDA margin moved only "
+                    f"{ebitda_swing * 100:+.0f} points.",
+                    "Were costs reclassified between direct costs and operating expenses? "
+                    "Restate both years on the same basis before comparing margins.")
 
     # ------------------------------------------------------------ the same figure in different documents
     for (metric, period), fs in ev.by.items():
@@ -358,6 +423,23 @@ def check(data: dict[str, Any]) -> dict[str, Any]:
                         data["bank"].get("account", "Bank statement"),
                         f"Deposits {dep:,.0f} vs revenue {rev:,.0f}.",
                         "Do deposits include loans, transfers between accounts or owner money? Or is revenue understated?")
+        # Triangulation caveat: deposits matching revenue is reassuring only if
+        # receivables behave too. Receivables ballooning while deposits track
+        # reported sales can mean consistently recorded (not real) sales.
+        for a_, b_ in zip(hist, hist[1:]):
+            r0, r1 = ev.get("revenue", a_), ev.get("revenue", b_)
+            rec0, rec1 = ev.get("receivables", a_), ev.get("receivables", b_)
+            dep = bank["deposits_by_year"].get(b_[:4])
+            if r0 and r1 and rec0 and rec1 and dep is not None and r1 > 0:
+                rev_g, rec_g = r1 / r0 - 1, rec1 / rec0 - 1
+                if 0.85 <= dep / r1 <= 1.15 and rec_g > 0.3 and rec_g > 2 * max(rev_g, 0):
+                    add("medium", "bank", f"Receivables grew much faster than sales in {b_} although deposits match revenue",
+                        data["bank"].get("account", "Bank statement"),
+                        f"Revenue grew {rev_g:+.0%} and deposits are {dep / r1:.0%} of revenue, "
+                        f"but receivables grew {rec_g:+.0%} ({rec0:,.0f} \u2192 {rec1:,.0f}). "
+                        "Matching deposits alone cannot rule out consistently recorded sales.",
+                        "Which customers owe the new receivables, and have they paid since year end? "
+                        "Can you share invoices and post-year-end receipts?")
         for x in bank["flags"]:
             add(x["severity"], "bank", x["issue"], data["bank"].get("account", "Bank statement"), x["detail"], x["ask"])
 

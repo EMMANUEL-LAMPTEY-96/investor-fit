@@ -5,6 +5,7 @@ including inside a user's Claude code-execution sandbox.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field, fields
+import math
 from typing import Any, Optional
 
 from .vocab import INSTRUMENT_FAMILIES, SECTORS, STAGES
@@ -64,16 +65,44 @@ def make_profile(data: Any) -> Profile:
         problems.append(f"instruments_wanted has unknown values {bad}; use {', '.join(INSTRUMENT_FAMILIES)}")
     for k in ("amount_usd", "annual_revenue_usd", "years_operating"):
         if d.get(k) is not None:
+            if isinstance(d[k], bool):
+                problems.append(f"{k} must be a number, not true/false")
+                continue
             try:
                 d[k] = float(d[k])
             except (TypeError, ValueError):
                 problems.append(f"{k} must be a number")
+                continue
+            if not math.isfinite(d[k]):
+                problems.append(f"{k} must be a finite number")
+            elif k == "amount_usd" and d[k] <= 0:
+                problems.append("amount_usd must be more than zero (the amount being raised)")
+            elif k != "amount_usd" and d[k] < 0:
+                problems.append(f"{k} must not be negative")
     if d.get("audited_years") is not None:
-        try:
-            d["audited_years"] = int(d["audited_years"])
-        except (TypeError, ValueError):
-            problems.append("audited_years must be a whole number")
-    d["documents"] = [str(x).strip().lower() for x in (d.get("documents") or [])]
+        if isinstance(d["audited_years"], bool):
+            problems.append("audited_years must be a whole number, not true/false")
+        else:
+            try:
+                if float(d["audited_years"]) != int(float(d["audited_years"])):
+                    raise ValueError
+                d["audited_years"] = int(float(d["audited_years"]))
+            except (TypeError, ValueError):
+                problems.append("audited_years must be a whole number")
+            else:
+                if d["audited_years"] < 0:
+                    problems.append("audited_years must not be negative")
+                elif isinstance(d.get("years_operating"), float) \
+                        and d["audited_years"] > d["years_operating"]:
+                    problems.append("audited_years cannot exceed years_operating")
+    for k in ("has_export_history", "has_export_order", "impact_focus", "women_led"):
+        if d.get(k) is not None and not isinstance(d[k], bool):
+            problems.append(f"{k} must be true, false or null, not {d[k]!r}")
+    docs = d.get("documents") or []
+    if not isinstance(docs, (list, tuple)):
+        problems.append("documents must be a list of document names")
+        docs = []
+    d["documents"] = [str(x).strip().lower() for x in docs]
     if problems:
         raise ProfileError("; ".join(problems))
     return Profile(**d)

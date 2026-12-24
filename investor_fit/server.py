@@ -1,7 +1,7 @@
 """Investor-Fit Agent: an MCP server people connect to their own Claude.
 
 Claude handles the conversation and the writing. This server supplies the
-verified funder data and the deterministic matching, so every funder Claude
+source-linked funder data and the deterministic matching, so every funder Claude
 mentions comes from the database with a source link.
 """
 
@@ -39,12 +39,13 @@ Financial models:
 - Uploaded documents: extract facts with their source (document and page) before filling the profile.
 
 Rules:
-- The database is a verified core, not every funder in the world. After match_company, if the user
+- The database is a source-linked starter core (records may still need human review; check
+  confidence_score and verification_status), not every funder in the world. After match_company, if the user
   wants wider coverage (or names a funder that is not in the database), use web search to find
   funders that fit, read each one's official criteria page, and score it with score_found_funder.
   Label those results "found online, not verified" and never mix them up with database results.
 - Never state a funder's criteria from memory. Facts come from the database or a page you just read.
-- The fit score is computed by the server. Explain it; never recalculate or change it.
+- Fit and confidence scores are computed by the server. Explain both; never recalculate or change them.
 - Always show each funder's source link and last_checked date, and flag rows whose data_confidence
   is not "high" or whose verification_status is "needs_human_review".
 - For funders with an access_route, explain the company must go through partner banks or funds.
@@ -290,7 +291,7 @@ MEMO_TEMPLATE = """\
 **Company snapshot.** One or two lines: country, sector, stage, amount sought, instrument.
 
 ## Top matches
-A table: Rank | Funder | Fit score | Readiness | Ticket range | Why it fits (one line)
+A table: Rank | Funder | Fit score | Confidence | Readiness | Ticket range | Why it fits (one line)
 
 ## Funder notes
 For each of the top 3-5 funders:

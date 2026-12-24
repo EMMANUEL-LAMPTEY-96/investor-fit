@@ -6,6 +6,7 @@ the same result, and every number can be explained line by line.
 
 from __future__ import annotations
 
+import datetime as _dt
 import math
 from typing import Any
 
@@ -204,9 +205,13 @@ def readiness_gaps(c: Profile, f: dict) -> dict[str, Any]:
 
     missing = [g for g in gaps if g["status"] == "missing"]
     unknown = [g for g in gaps if g["status"] == "unknown"]
+    # Unstructured requirements (collateral, ownership, tax status...) are not
+    # checked above, so they must block a plain "ready". A women-led line is
+    # already structured into a gap, so it does not count twice.
+    unstructured = [o for o in other if not o.lower().strip().startswith("women-led")]
     if missing:
         readiness = "not_yet"
-    elif unknown:
+    elif unknown or unstructured:
         readiness = "check_first"
     else:
         readiness = "ready"
@@ -223,6 +228,32 @@ def readiness_gaps(c: Profile, f: dict) -> dict[str, Any]:
     }
 
 
+# Distinguishing words: a held document only counts if it carries the same
+# qualifier, so a tax return is not a tax clearance and management accounts
+# are not audited accounts.
+_DOC_QUALIFIERS = ("clearance", "audited", "management", "signed", "certified",
+                   "registration", "incorporation", "resolution", "passport")
+
+
+def _doc_matches(wanted: str, held: str) -> bool:
+    import re
+
+    def norm(s):
+        return re.sub(r"[^a-z0-9 ]+", " ", s.lower()).split()
+
+    w, h = norm(wanted), norm(held)
+    if not w:
+        return False
+    if any(q in w and q not in h for q in _DOC_QUALIFIERS):
+        return False
+    if "tax" in w and "clearance" in w and "clearance" not in h:
+        return False
+    if "accounts" in w and "audited" in w and "audited" not in h:
+        return False
+    words = [x for x in w if len(x) > 2]
+    return bool(words) and all(x in h for x in words)
+
+
 def _documents(c: Profile, f: dict) -> list[dict[str, str]] | None:
     """The funder's document list, marked against the documents the company says it holds."""
     req = f.get("required_documents") or []
@@ -231,10 +262,64 @@ def _documents(c: Profile, f: dict) -> list[dict[str, str]] | None:
     held = [d.lower() for d in (getattr(c, "documents", None) or [])]
     out = []
     for doc in req:
-        words = [w for w in doc.lower().replace("/", " ").split() if len(w) > 2]
-        have = any(doc.lower() == h or (words and all(w in h for w in words)) for h in held)
+        have = any(_doc_matches(doc, h) for h in held)
         out.append({"document": doc, "status": "have" if have else ("missing" if held else "unknown")})
     return out
+
+
+def _confidence(c: Profile, f: dict, ready: dict) -> tuple[int, list[str]]:
+    """How much to trust the fit score, separate from the score itself.
+
+    Unknown or stale funder data lowers confidence, not fit, so an incomplete
+    record cannot silently outrank a verified one."""
+    score, reasons = 100, []
+
+    def dock(points, why):
+        nonlocal score
+        score -= points
+        reasons.append(f"-{points}: {why}")
+
+    source = f.get("source", "built_in")
+    if source == "found_online":
+        dock(30, "found online, not verified")
+    if f.get("verification_status") == "needs_human_review":
+        dock(20, "funder record still needs human review")
+    conf = (f.get("confidence") or "").lower()
+    if conf == "medium":
+        dock(15, "medium-confidence funder data")
+    elif conf in ("low", "unverified"):
+        dock(30, f"{conf}-confidence funder data")
+    elif not conf:
+        dock(10, "funder data confidence not stated")
+    checked = f.get("last_checked")
+    if not checked:
+        dock(15, "funder data has no last-checked date")
+    else:
+        try:
+            age = (_dt.date.today() - _dt.date.fromisoformat(str(checked)[:10])).days
+        except ValueError:
+            age = None
+            dock(10, "funder last-checked date is unreadable")
+        if age is not None and age > 180:
+            dock(15, f"funder data last checked {age} days ago")
+        elif age is not None and age > 90:
+            dock(8, f"funder data last checked {age} days ago")
+    if f.get("ticket_min_usd") is None and f.get("ticket_max_usd") is None:
+        dock(10, "ticket size not published")
+    if not f.get("stages"):
+        dock(8, "preferred stage not stated")
+    if "any" in (f.get("sectors") or []):
+        dock(5, "sector-agnostic record, sector fit unconfirmed")
+    other = [o for o in ((f.get("requirements") or {}).get("other") or []) if o
+             and not o.lower().strip().startswith("women-led")]
+    if other:
+        dock(min(15, 5 * len(other)), f"{len(other)} unstructured requirement(s) to confirm")
+    unknown_gaps = sum(1 for g in ready.get("gaps", []) if g["status"] == "unknown")
+    if unknown_gaps:
+        dock(min(15, 5 * unknown_gaps), f"{unknown_gaps} readiness item(s) unknown for this company")
+    if not f.get("source_urls"):
+        dock(10, "no source link on the funder record")
+    return max(0, min(100, score)), reasons
 
 
 # ---------------------------------------------------------------- main entry
@@ -276,6 +361,7 @@ def evaluate(c: Any, f: dict) -> dict[str, Any]:
         ready["readiness"] = "not_yet"
 
     docs = _documents(c, f)
+    confidence_score, confidence_reasons = _confidence(c, f, ready)
     return {
         "excluded": False,
         "source": f.get("source", "built_in"),
@@ -283,6 +369,8 @@ def evaluate(c: Any, f: dict) -> dict[str, Any]:
         "name": f.get("name", "Unnamed funder"),
         "type": f.get("type"),
         "fit_score": score,
+        "confidence_score": confidence_score,
+        "confidence_reasons": confidence_reasons,
         "score_breakdown": breakdown,
         "ticket_range": _ticket_range(f),
         "instruments": f.get("instruments", []),
@@ -303,7 +391,7 @@ READINESS_ORDER = {"ready": 0, "check_first": 1, "not_yet": 2}
 
 SOURCE_LABEL = {
     "user_provided": "provided by the user (treated as authoritative for this case)",
-    "built_in": "built-in checked list",
+    "built_in": "built-in source-linked starter list (records may still need human review)",
     "found_online": "found online during this conversation (not verified)",
 }
 
@@ -385,7 +473,7 @@ def match(c: Any, funders: list[dict], top_n: int = 10, conflicts: list[dict] | 
         "matches": results[:top_n],
         # Institutions the user asked about are always reported, wherever they rank or if ruled out.
         "your_institutions": [
-            {k: r.get(k) for k in ("rank", "name", "fit_score", "readiness", "gaps", "documents", "access_route",
+            {k: r.get(k) for k in ("rank", "name", "fit_score", "confidence_score", "readiness", "gaps", "documents", "access_route",
                                    "likely_objections")}
             for r in results if r.get("source") == "user_provided"
         ] + [
@@ -399,9 +487,10 @@ def match(c: Any, funders: list[dict], top_n: int = 10, conflicts: list[dict] | 
         "excluded_summary": {k: len(v) for k, v in excluded.items()},
         "excluded_detail": excluded,
         "profile_fields_missing": missing_fields,
-        "method": "Hard filters (geography, instrument, sector, stage, ticket size) then a 0-100 score: "
-                  "sector 30, stage 20, ticket 20, impact 15, geography 15. Readiness compares the company "
-                  "with each funder's stated requirements.",
+        "method": "Hard filters (geography, instrument, sector, stage, ticket size) then a 0-100 fit score: "
+                  "sector 30, stage 20, ticket 20, impact 15, geography 15. A separate 0-100 confidence score "
+                  "penalises unknown, stale or unreviewed funder data. Readiness compares the company "
+                  "with each funder's stated requirements; unstructured requirements mean check_first, not ready.",
         "disclaimer": "Funder data is compiled from public sources and may be out of date. Confirm directly "
                       "with each funder. This is not financial or investment advice.",
     }

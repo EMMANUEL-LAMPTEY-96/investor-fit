@@ -23,7 +23,10 @@ scripts need `openpyxl` (preinstalled in Claude; elsewhere `pip install openpyxl
 - **Three sources of funder information, in this order of trust:**
   1. **Provided by the user**: their own list of institutions, a term sheet, eligibility rules, any
      checklist. Treat it as authoritative for this case.
-  2. **Built-in checked list** (`${CLAUDE_SKILL_DIR}/scripts/data/funders.json`): institutions researched with source links.
+  2. **Built-in source-linked starter list** (`${CLAUDE_SKILL_DIR}/scripts/data/funders.json`): 22 institutions
+     researched from public sources with source links, last checked 12 October 2026. All 22 records
+     are still marked `needs_human_review` (7 high, 15 medium confidence): researched, not
+     human-verified. Say so when you present them, and show each record's confidence score.
   3. **Found online** during this conversation: always labelled "found online, not verified".
   When sources disagree, say so, show both values, and follow the user's version.
 - **Never state a funder's criteria from memory.** Every institution and requirement you mention
@@ -212,7 +215,7 @@ the starting point.
 Write it for the founder, in plain language:
 
 1. **Snapshot**: the company in two lines.
-2. **Top matches**: table of rank, funder, source, fit score, readiness, ticket range, why it fits.
+2. **Top matches**: table of rank, funder, source, fit score, confidence score, readiness, ticket range, why it fits.
 3. **Your institutions**: every one the user named, with result.
 4. **Funder notes** for the top 3–5: why it fits, likely objections and how to answer them, gaps
    and how to close them, documents still needed, how to apply, source link.
