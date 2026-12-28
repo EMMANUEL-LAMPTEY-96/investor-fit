@@ -106,6 +106,53 @@ For structured input, use the templates in
 - `checklist_template.csv`: any checklist, using item types: minimum or maximum value, equals,
   one of, yes, document held, or judgement.
 
+## Local reviewed valuation workbench and fictional demo
+
+The same repository also contains a local, deterministic valuation workbench
+(`investor_fit/intake.py`, `extract.py`, `model.py`, `valuation.py`, `link.py`)
+that runs on your own machine with no external calls. Company documents stay in
+a local folder; GitHub holds code, docs and fictional examples only.
+
+1. **Extraction assistance** reads text-based PDF and DOCX files into a pending
+   review queue with source traces, confidence and ambiguity flags. Nothing
+   enters the evidence register or model until a named reviewer approves or
+   corrects it. Scanned/image PDFs are flagged as needing OCR or manual entry —
+   **this code performs no OCR and never claims to**.
+2. **Evidence register** flags missing, stale, unsigned, inconsistent and
+   low-confidence documents and figures before any modelling.
+3. **Normalisation and integrated model**: reviewer-approved chart-of-accounts
+   mappings and evidenced adjustments, then a three-statement forecast with
+   balance, cash and equity checks. Imbalances are flagged, never plugged.
+4. **Valuation as a reviewed range**: DCF, net asset value and multiples from
+   reviewer-supplied, sourced comps only, with sensitivity, scenarios, reverse
+   DCF and Excel/markdown outputs. There is **no autonomous** choice of WACC,
+   terminal growth, comps, method weights or forecast drivers — a reviewer
+   approves every judgement input and the final range. It is **not a certified
+   valuation**.
+5. **Investor-fit link** connects capital sought, model and valuation outputs
+   to the dated funder list. Fit and confidence are scored separately; unknown
+   criteria earn zero fit points. The built-in records were last checked on
+   12 October 2026 and all still carry `needs_human_review` status, so recheck
+   and confirm criteria directly before relying on them (they cross 90 days
+   old around 10 January 2027).
+
+Run the fictional end-to-end demo — one invented company with planted errors
+(a gross-profit line that does not add up, a balance sheet that does not
+balance, a conflicting revenue figure, a scanned bank statement, missing
+tax/bank evidence) chained through all five phases:
+
+```bash
+pip install -r requirements.txt
+python -m investor_fit.demo --out demo-output
+```
+
+It writes a fictional data room, `demo-summary.json`, a caught / missed /
+assumed / still-missing report, an Excel valuation pack with live formulas,
+and valuation and investor-link reports, all locally. The generated report is
+committed as [`examples/fictional-demo-report.md`](examples/fictional-demo-report.md);
+see [`docs/fictional-demo.md`](docs/fictional-demo.md) and the phase notes in
+`docs/local-valuation-phase1.md` to `docs/local-valuation-phase5.md`.
+
 ## Why it is built this way
 
 - **No invented funders or numbers.** Every institution and requirement comes from your
@@ -171,7 +218,7 @@ A new version of the zip picks up the changes.
 ```bash
 git clone https://github.com/EMMANUEL-LAMPTEY-96/investor-fit && cd investor-fit
 pip install -r requirements.txt pytest
-pytest -q                          # 97 tests (Excel recalculation tests need LibreOffice)
+pytest -q                          # full suite (Excel recalculation tests need LibreOffice)
 python scripts/package_skill.py    # rebuild the skill zip and the Claude Code plugin (commit both)
 ```
 
@@ -194,6 +241,12 @@ or `Dockerfile`. The skill does not need it.
 - Results depend on what funders publish; many banks share full criteria only on request. Add
   those through your own list.
 - The model is a planning tool built from the company's own assumptions. It is not audited.
+- The local workbench does not choose WACC, terminal growth, comparable multiples, method
+  weights or forecast drivers autonomously, and it performs no OCR: scanned documents are
+  flagged for OCR/manual entry. Its valuation output is a reviewed range, not a certified
+  valuation.
+- Funder records are dated (all last checked 12 October 2026) and marked
+  `needs_human_review`; recheck them before relying on any criterion.
 - **This is not financial or investment advice.** Always confirm requirements with the funder.
 
 ## Licence
