@@ -1,0 +1,257 @@
+{
+  "assumptions": [
+    {
+      "approved": true,
+      "evidence": "fictional tax memo",
+      "name": "tax_rate",
+      "owner": "reviewer",
+      "rationale": "fictional statutory rate",
+      "value": 0.2
+    }
+  ],
+  "company": "Fictional Widgets Ltd",
+  "currency": "EUR",
+  "forecast": [
+    {
+      "capex": 50,
+      "cogs_pct_revenue": 0.4,
+      "debt_repayment": 20,
+      "depreciation_rate": 0.1,
+      "interest_rate": 0.05,
+      "inventory_days": 36.5,
+      "opex_fixed": 100,
+      "opex_variable_pct_revenue": 0.1,
+      "payable_days": 36.5,
+      "period": "2026",
+      "price": 10,
+      "receivable_days": 36.5,
+      "units": 100
+    },
+    {
+      "capex": 50,
+      "cogs_pct_revenue": 0.4,
+      "debt_repayment": 20,
+      "depreciation_rate": 0.1,
+      "interest_rate": 0.05,
+      "inventory_days": 36.5,
+      "opex_fixed": 100,
+      "opex_variable_pct_revenue": 0.1,
+      "payable_days": 36.5,
+      "period": "2027",
+      "price": 10,
+      "receivable_days": 36.5,
+      "units": 110
+    },
+    {
+      "capex": 50,
+      "cogs_pct_revenue": 0.4,
+      "debt_repayment": 20,
+      "depreciation_rate": 0.1,
+      "interest_rate": 0.05,
+      "inventory_days": 36.5,
+      "opex_fixed": 100,
+      "opex_variable_pct_revenue": 0.1,
+      "payable_days": 36.5,
+      "period": "2028",
+      "price": 10,
+      "receivable_days": 36.5,
+      "units": 121
+    }
+  ],
+  "historical": [
+    {
+      "adjustments": [
+        {
+          "amount": -20,
+          "approved": true,
+          "evidence": "fictional invoice F-1",
+          "reason": "owner one-off removed",
+          "target": "opex"
+        }
+      ],
+      "lines": {
+        "Materials": 360,
+        "Owner car (one-off)": 20,
+        "Sales": 900,
+        "Staff and rent": 210
+      },
+      "mappings": {
+        "Materials": {
+          "approved": true,
+          "target": "cogs"
+        },
+        "Owner car (one-off)": {
+          "approved": true,
+          "target": "opex"
+        },
+        "Sales": {
+          "approved": true,
+          "target": "revenue"
+        },
+        "Staff and rent": {
+          "approved": true,
+          "target": "opex"
+        }
+      },
+      "period": "2025"
+    }
+  ],
+  "opening": {
+    "cash": 100,
+    "debt": 100,
+    "inventory": 30,
+    "payables": 40,
+    "ppe_net": 200,
+    "receivables": 50,
+    "retained_earnings": 90,
+    "share_capital": 150,
+    "tax_payable": 0
+  },
+  "valuation": {
+    "wacc": {
+      "value": 0.12,
+      "approved": true,
+      "rationale": "fictional cost of capital build-up",
+      "evidence": "fictional reviewer memo",
+      "owner": "reviewer"
+    },
+    "terminal_growth": {
+      "value": 0.02,
+      "approved": true,
+      "rationale": "fictional long-run growth",
+      "evidence": "fictional reviewer memo",
+      "owner": "reviewer"
+    },
+    "discount_timing": {
+      "value": "end_year",
+      "approved": true
+    },
+    "bridge": {
+      "cash": {
+        "value": 100,
+        "approved": true,
+        "rationale": "fictional bank statement",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      },
+      "debt": {
+        "value": 100,
+        "approved": true,
+        "rationale": "fictional loan agreement",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      },
+      "minorities": {
+        "value": 0,
+        "approved": true,
+        "rationale": "none",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      },
+      "associates": {
+        "value": 0,
+        "approved": true,
+        "rationale": "none",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      },
+      "pension_deficit": {
+        "value": 0,
+        "approved": true,
+        "rationale": "none",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      }
+    },
+    "net_assets": {
+      "assets": [
+        {
+          "name": "PPE",
+          "value": 200,
+          "approved": true,
+          "evidence": "fictional valuation"
+        },
+        {
+          "name": "Working capital",
+          "value": 50,
+          "approved": true,
+          "evidence": "fictional ledger"
+        }
+      ],
+      "liabilities": [
+        {
+          "name": "Debt",
+          "value": 100,
+          "approved": true,
+          "evidence": "fictional loan"
+        }
+      ]
+    },
+    "comps": [
+      {
+        "name": "Fictional Peer A",
+        "metric": "ebitda",
+        "multiple": 6,
+        "source": "fictional comp sheet",
+        "date": "2026-01-01",
+        "approved": true
+      },
+      {
+        "name": "Fictional Peer B",
+        "metric": "ebitda",
+        "multiple": 7,
+        "source": "fictional comp sheet",
+        "date": "2026-01-01",
+        "approved": true
+      }
+    ],
+    "weights": {
+      "dcf": {
+        "value": 0.5,
+        "approved": true,
+        "rationale": "primary",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      },
+      "net_asset": {
+        "value": 0.2,
+        "approved": true,
+        "rationale": "floor",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      },
+      "multiples": {
+        "value": 0.3,
+        "approved": true,
+        "rationale": "cross-check",
+        "evidence": "fictional reviewer memo",
+        "owner": "reviewer"
+      }
+    },
+    "range_pct": {
+      "value": 0.1,
+      "approved": true,
+      "rationale": "reviewer range",
+      "evidence": "fictional reviewer memo",
+      "owner": "reviewer"
+    },
+    "shares_outstanding": 1000,
+    "scenarios": [
+      {
+        "name": "downside",
+        "approved": true,
+        "multipliers": {
+          "units": 0.9
+        }
+      },
+      {
+        "name": "upside",
+        "approved": true,
+        "multipliers": {
+          "units": 1.1
+        }
+      }
+    ],
+    "reverse_target_equity_value": 2000
+  }
+}
