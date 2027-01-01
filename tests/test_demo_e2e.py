@@ -114,7 +114,7 @@ def test_local_outputs_and_report_honesty(demo):
 
 def test_readme_claims_match_the_workbench():
     readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
-    for phrase in ("python -m investor_fit.demo", "no OCR",
+    for phrase in ("python -m investor_fit.desktop serve", "no OCR",
                    "not a certified valuation", "needs_human_review",
                    "12 October 2026", "no autonomous"):
         assert phrase.lower() in readme.lower(), phrase

@@ -6,3 +6,7 @@ __pycache__/
 .vercel/
 skill/investor-fit-advisor/scripts/investor_fit/
 skill/investor-fit-advisor/scripts/data/
+
+# Local real cases: confidential, never commit
+cases/
+case-output/
