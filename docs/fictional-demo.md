@@ -1,7 +1,7 @@
 # Fictional end-to-end demo
 
 One invented company — Fictional Volta Agro Processing Ltd — chained
-through every local phase, so the whole workbench can be checked before
+through the desktop modelling workflow, so the whole workbench can be checked before
 any real company documents are used.
 
 ```bash
@@ -23,8 +23,9 @@ no text layer) inside the output folder, then runs:
 4. **Phase 3 valuation**: DCF, net asset value and reviewer-supplied
    fictional comps, football field, WACC/growth sensitivity, downside
    and upside scenarios, reverse DCF, Excel pack and markdown report.
-5. **Phase 5 investor-fit link** against the dated built-in funder
-   list, with fit kept separate from confidence.
+5. **Desktop mind maps**: company, model, valuation, brainstorm and issue
+   maps with evidence/model references. No investor matching is performed in
+   the desktop workflow; matching remains in the plugin.
 
 ## Planted errors and gaps
 
@@ -37,7 +38,7 @@ no text layer) inside the output folder, then runs:
 - A scanned bank statement with no text layer, flagged as needing
   OCR/manual entry. **No OCR is performed or claimed.**
 - Missing tax return and readable bank statement: evidence completeness
-  5/7, carried into investor-link readiness (`check_first`).
+  5/7, carried into the issue mind map.
 
 ## Outputs (all local, all fictional)
 
@@ -47,15 +48,16 @@ no text layer) inside the output folder, then runs:
   review. The committed copy is `examples/fictional-demo-report.md`.
 - `fictional-valuation.xlsx` — blue approved inputs, live DCF and
   football-field formulas, sensitivity and checks sheets.
-- `fictional-valuation-report.md`, `fictional-investor-link-report.md`.
+- `fictional-valuation-report.md`.
+- `mind-maps.html` (interactive), `mind-maps.md` (Mermaid plus outline),
+  `mind-maps.json` (node data with references).
 
 ## Limits
 
 The demo proves the chain and its checks on invented data; it does not
 prove accuracy on real documents. WACC, terminal growth, comps, method
 weights and forecast drivers are fictional reviewer-approved inputs —
-never chosen autonomously. Funder records are dated starter data marked
-`needs_human_review` and must be confirmed directly. The output is a
+never chosen autonomously. The output is a
 reviewed range for demonstration only: not a certified valuation and
 not financial or investment advice. Company documents for real work
 stay in a local folder; GitHub holds code, docs and fictional examples

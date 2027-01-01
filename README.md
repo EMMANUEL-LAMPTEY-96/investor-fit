@@ -106,12 +106,12 @@ For structured input, use the templates in
 - `checklist_template.csv`: any checklist, using item types: minimum or maximum value, equals,
   one of, yes, document held, or judgement.
 
-## Local reviewed valuation workbench and fictional demo
+## Desktop real-case workbench
 
 The same repository also contains a local, deterministic valuation workbench
-(`investor_fit/intake.py`, `extract.py`, `model.py`, `valuation.py`, `link.py`)
+(`investor_fit/intake.py`, `extract.py`, `model.py`, `valuation.py`, `mindmaps.py`)
 that runs on your own machine with no external calls. Company documents stay in
-a local folder; GitHub holds code, docs and fictional examples only.
+a local folder; GitHub holds code and docs only; real cases stay local.
 
 1. **Extraction assistance** reads text-based PDF and DOCX files into a pending
    review queue with source traces, confidence and ambiguity flags. Nothing
@@ -129,31 +129,33 @@ a local folder; GitHub holds code, docs and fictional examples only.
    terminal growth, comps, method weights or forecast drivers — a reviewer
    approves every judgement input and the final range. It is **not a certified
    valuation**.
-5. **Investor-fit link** connects capital sought, model and valuation outputs
-   to the dated funder list. Fit and confidence are scored separately; unknown
-   criteria earn zero fit points. Fourteen built-in records were rechecked
-   against funders' own websites on 1 January 2027; eight keep their
-   12 October 2026 date because a core field (usually the ticket range)
-   could not be verified on the funder's official site, and their notes say
-   so. All 22 still carry `needs_human_review` status, so confirm criteria
-   directly before relying on them.
+5. **Desktop mind maps** turn the evidence, model and valuation outputs into
+   company, model, valuation, brainstorm and issue maps. Nodes carry evidence
+   or model references where available; brainstorm nodes are questions and
+   hypotheses, not facts. Export is interactive HTML plus Mermaid/Markdown and
+   JSON. **The desktop workflow does not perform investor matching**; matching
+   remains in the Claude plugin/skill above.
 
-Run the fictional end-to-end demo — one invented company with planted errors
-(a gross-profit line that does not add up, a balance sheet that does not
-balance, a conflicting revenue figure, a scanned bank statement, missing
-tax/bank evidence) chained through all five phases:
+### Work a real case
 
 ```bash
 pip install -r requirements.txt
-python -m investor_fit.demo --out demo-output
+python -m investor_fit.desktop serve
+# open http://127.0.0.1:8765
 ```
 
-It writes a fictional data room, `demo-summary.json`, a caught / missed /
-assumed / still-missing report, an Excel valuation pack with live formulas,
-and valuation and investor-link reports, all locally. The generated report is
-committed as [`examples/fictional-demo-report.md`](examples/fictional-demo-report.md);
-see [`docs/fictional-demo.md`](docs/fictional-demo.md) and the phase notes in
-`docs/local-valuation-phase1.md` to `docs/local-valuation-phase5.md`.
+Create a case by name or codename, import PDF/DOCX/XLSX/CSV/JSON documents,
+review extracted figures as a named reviewer, edit the approved inputs in
+`cases/<codename>/inputs/`, then run model, valuation, mind maps, Excel and
+report. Cases live in the gitignored local `cases/` folder and must never be
+pushed. Blockers are listed until documents, review and judgement inputs are
+complete. See [`docs/desktop-real-cases.md`](docs/desktop-real-cases.md).
+
+CLI equivalent: `python -m investor_fit.desktop create "Project Falcon"`,
+`import`, `status`, `review`, `run`.
+
+Synthetic data exists only in tests/fixtures to verify the code; it is not
+the product flow and no fictional company is loaded by default.
 
 ## Why it is built this way
 

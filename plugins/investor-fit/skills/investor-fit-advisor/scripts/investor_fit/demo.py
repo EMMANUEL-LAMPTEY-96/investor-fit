@@ -7,7 +7,7 @@ deterministically:
   -> Phase 1 evidence register (missing/inconsistent flags)
   -> Phase 2 normalisation + integrated three-statement model
   -> Phase 3 valuation, sensitivity, scenarios, reverse DCF, Excel/report
-  -> Phase 5 investor-fit link against the dated built-in funder list
+  -> desktop mind maps for company, model, valuation, brainstorming and issues
 
 Planted errors are deliberate and labelled: a gross-profit line that does
 not add up, an equity line that breaks the balance sheet, a conflicting
@@ -35,8 +35,7 @@ from typing import Any
 
 from .extract import apply_review, build_review_queue, extract_file
 from .intake import build_evidence_register
-from .link import run_investor_link
-from .link import write_report as write_link_report
+from .mindmaps import build_mind_maps, node_count, write_mind_maps
 from .valuation import run_valuation
 from .valuation import write_excel as write_valuation_excel
 from .valuation import write_report as write_valuation_report
@@ -258,28 +257,6 @@ def model_and_valuation_input() -> dict[str, Any]:
     }
 
 
-def investor_link_input(evidence: dict, valuation: dict) -> dict[str, Any]:
-    return {
-        "as_of": AS_OF,
-        "company": {
-            "name": COMPANY, "country": "GH", "sector": "agri_processing",
-            "stage": "growth", "years_operating": 6, "audited_years": 2,
-            "has_export_history": True, "impact_focus": True,
-            "documents": ["audited accounts", "certificate of incorporation"],
-        },
-        "capital": {
-            "amount": 600_000, "currency": "USD",
-            "instruments_wanted": ["debt", "quasi_equity"],
-            "use_of_proceeds": [
-                {"use": "processing plant", "amount": 400_000, "approved": True},
-                {"use": "working capital", "amount": 200_000, "approved": True},
-            ],
-        },
-        "evidence": evidence,
-        "model": valuation["model"],
-        "valuation": valuation,
-    }
-
 
 # ------------------------------------------------------------- chain ------
 
@@ -348,8 +325,13 @@ def run_demo(out_dir: str | Path | None = None) -> dict[str, Any]:
     valuation = run_valuation(model_and_valuation_input())
     model = valuation["model"]
 
-    # Phase 5: link to the dated built-in funder list (needs human review).
-    link = run_investor_link(investor_link_input(evidence, valuation))
+    # Desktop analysis surface. Investor matching belongs to the plugin,
+    # not this desktop modelling and valuation workflow.
+    maps = build_mind_maps(
+        company=COMPANY, currency="USD", evidence=evidence,
+        extraction={"flags": queue["flags"]},
+        model_input=model_and_valuation_input(), model=model,
+        valuation=valuation)
 
     summary = {
         "company": COMPANY, "as_of": AS_OF, "fictional": True,
@@ -387,19 +369,10 @@ def run_demo(out_dir: str | Path | None = None) -> dict[str, Any]:
             "reverse": valuation["reverse"],
             "flags": valuation["flags"], "verdict": valuation["verdict"],
         },
-        "investor_link": {
-            "funders_screened": link["funders_screened"],
-            "matches_found": link["matches_found"],
-            "excluded": len(link["excluded"]),
-            "unconfirmed": len(link["unconfirmed"]),
-            "shortlist": [{k: r[k] for k in (
-                "rank", "name", "fit_score", "fit_coverage", "confidence_score",
-                "readiness", "data_freshness", "data_age_days", "last_checked",
-                "needs_human_review")} for r in link["shortlist"]],
-            "derived": {k: v for k, v in link["derived"].items()
-                        if k != "upstream_flags"},
-            "flags": link["flags"],
-            "method": link["method"], "disclaimer": link["disclaimer"],
+        "mind_maps": {
+            "maps": sorted(maps["maps"]), "node_count": node_count(maps),
+            "investor_matching": False,
+            "files": ["mind-maps.html", "mind-maps.md", "mind-maps.json"],
         },
         "caught": [
             "Gross profit FY2025 printed as USD 500k; revenue 900k - COGS 360k "
@@ -413,14 +386,12 @@ def run_demo(out_dir: str | Path | None = None) -> dict[str, Any]:
             "Scanned bank statement has no text layer: flagged as needing "
             "OCR/manual entry; no OCR was performed.",
             "Missing tax return and readable bank statement: evidence "
-            "completeness 5/7, carried into the investor-link readiness.",
+            "completeness 5/7, carried into the issue mind map.",
         ],
         "missed_or_not_checked": [
             "Bank statement contents were not read (no OCR), so cash is not "
             "reconciled to the bank.",
             "No tax return, so revenue is not reconciled to tax filings.",
-            "Funder criteria are dated starter records marked "
-            "needs_human_review; none was confirmed with the funder.",
             "Comparable multiples are fictional reviewer inputs, not market "
             "evidence.",
         ],
@@ -429,12 +400,9 @@ def run_demo(out_dir: str | Path | None = None) -> dict[str, Any]:
             "weights 50/20/30 and +/-10% football-field range.",
             "Forecast drivers, tax rate 20%, bridge cash/debt and the "
             "owner one-off EBITDA adjustment.",
-            "Capital sought USD 600k (debt/quasi-equity) and its approved "
-            "use of proceeds.",
         ],
         "still_missing": [
             "Tax return and a readable bank statement.",
-            "Human confirmation of every shortlisted funder's criteria.",
             "Real comparable-company evidence before any real valuation.",
         ],
         "limitations": [
@@ -453,7 +421,7 @@ def run_demo(out_dir: str | Path | None = None) -> dict[str, Any]:
             encoding="utf-8")
         write_valuation_excel(valuation, out / "fictional-valuation.xlsx")
         write_valuation_report(valuation, out / "fictional-valuation-report.md")
-        write_link_report(link, out / "fictional-investor-link-report.md")
+        write_mind_maps(maps, out)
         (out / "fictional-demo-report.md").write_text(
             render_report(summary), encoding="utf-8")
         summary["outputs"] = sorted(
@@ -463,7 +431,7 @@ def run_demo(out_dir: str | Path | None = None) -> dict[str, Any]:
 
 def render_report(summary: dict) -> str:
     """Deterministic markdown demo report (caught/missed/assumed/missing)."""
-    val, link = summary["valuation"], summary["investor_link"]
+    val = summary["valuation"]
     lines = [
         f"# Fictional end-to-end demo — {summary['company']}", "",
         f"As of {summary['as_of']}. Every figure, document, comparable and "
@@ -483,25 +451,15 @@ def render_report(summary: dict) -> str:
         f"- Weighted equity value (fictional): USD "
         f"{val['weighted_equity_value']:,.0f} "
         f"(USD {val['weighted_value_per_share']:,.0f} per share).",
-        f"- Investor link: {link['funders_screened']} dated funder records "
-        f"screened, {link['matches_found']} matches, {link['excluded']} "
-        f"excluded, {link['unconfirmed']} unconfirmed.", "",
+        f"- Mind maps: {summary['mind_maps']['node_count']} nodes across "
+        f"{', '.join(summary['mind_maps']['maps'])}; desktop scope only, "
+        "no investor matching.", "",
         "## Football field (equity value, USD)", "",
         "| Method | Low | Base | High |", "|---|---:|---:|---:|",
     ]
     for row in val["football_field"]:
         lines.append(f"| {row['method']} | {row['low']:,.0f} | "
                      f"{row['base']:,.0f} | {row['high']:,.0f} |")
-    lines += ["", "## Shortlist (fit separate from confidence)", "",
-              "| Rank | Funder | Fit | Coverage | Confidence | Readiness | "
-              "Data age | Needs human review |",
-              "|---:|---|---:|---:|---:|---|---:|---|"]
-    for r in link["shortlist"]:
-        lines.append(
-            f"| {r['rank']} | {r['name']} | {r['fit_score']} | "
-            f"{r['fit_coverage']:.0%} | {r['confidence_score']} | "
-            f"{r['readiness']} | {r['data_age_days']}d ({r['data_freshness']}) "
-            f"| {r['needs_human_review']} |")
     for title, key in (("Caught (planted errors and gaps)", "caught"),
                        ("Missed / not checked", "missed_or_not_checked"),
                        ("Assumed, with reviewer approval",
@@ -509,7 +467,7 @@ def render_report(summary: dict) -> str:
                        ("Still missing", "still_missing"),
                        ("Limitations", "limitations")):
         lines += ["", f"## {title}", ""] + [f"- {item}" for item in summary[key]]
-    lines += ["", link["method"], "", link["disclaimer"], ""]
+    lines += ["", "Desktop mind maps are written as mind-maps.html, mind-maps.md and mind-maps.json.", ""]
     return "\n".join(lines)
 
 
