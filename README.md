@@ -109,7 +109,7 @@ For structured input, use the templates in
 ## Local reviewed valuation workbench and fictional demo
 
 The same repository also contains a local, deterministic valuation workbench
-(`investor_fit/intake.py`, `extract.py`, `model.py`, `valuation.py`, `link.py`)
+(`investor_fit/intake.py`, `extract.py`, `model.py`, `valuation.py`, `mindmaps.py`)
 that runs on your own machine with no external calls. Company documents stay in
 a local folder; GitHub holds code, docs and fictional examples only.
 
@@ -129,19 +129,17 @@ a local folder; GitHub holds code, docs and fictional examples only.
    terminal growth, comps, method weights or forecast drivers — a reviewer
    approves every judgement input and the final range. It is **not a certified
    valuation**.
-5. **Investor-fit link** connects capital sought, model and valuation outputs
-   to the dated funder list. Fit and confidence are scored separately; unknown
-   criteria earn zero fit points. Fourteen built-in records were rechecked
-   against funders' own websites on 1 January 2027; eight keep their
-   12 October 2026 date because a core field (usually the ticket range)
-   could not be verified on the funder's official site, and their notes say
-   so. All 22 still carry `needs_human_review` status, so confirm criteria
-   directly before relying on them.
+5. **Desktop mind maps** turn the evidence, model and valuation outputs into
+   company, model, valuation, brainstorm and issue maps. Nodes carry evidence
+   or model references where available; brainstorm nodes are questions and
+   hypotheses, not facts. Export is interactive HTML plus Mermaid/Markdown and
+   JSON. **The desktop workflow does not perform investor matching**; matching
+   remains in the Claude plugin/skill above.
 
 Run the fictional end-to-end demo — one invented company with planted errors
 (a gross-profit line that does not add up, a balance sheet that does not
 balance, a conflicting revenue figure, a scanned bank statement, missing
-tax/bank evidence) chained through all five phases:
+tax/bank evidence) chained through the desktop modelling workflow:
 
 ```bash
 pip install -r requirements.txt
@@ -150,10 +148,11 @@ python -m investor_fit.demo --out demo-output
 
 It writes a fictional data room, `demo-summary.json`, a caught / missed /
 assumed / still-missing report, an Excel valuation pack with live formulas,
-and valuation and investor-link reports, all locally. The generated report is
+valuation report and mind maps, all locally. The generated report is
 committed as [`examples/fictional-demo-report.md`](examples/fictional-demo-report.md);
 see [`docs/fictional-demo.md`](docs/fictional-demo.md) and the phase notes in
-`docs/local-valuation-phase1.md` to `docs/local-valuation-phase5.md`.
+`docs/local-valuation-phase1.md` to `docs/local-valuation-phase4.md` and
+[`docs/desktop-mind-maps.md`](docs/desktop-mind-maps.md).
 
 ## Why it is built this way
 

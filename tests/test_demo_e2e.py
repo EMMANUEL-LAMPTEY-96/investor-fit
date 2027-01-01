@@ -78,31 +78,20 @@ def test_valuation_sensitivity_scenarios_reverse(demo):
     assert valuation["reverse"]["implied_fcf_scale"] == pytest.approx(0.5277, abs=0.001)
 
 
-def test_investor_link_dated_funder_data(demo):
-    summary, _ = demo
-    link = summary["investor_link"]
-    assert link["funders_screened"] == 22
-    assert link["matches_found"] == 14
-    assert link["excluded"] == 8
-    top = link["shortlist"][0]
-    assert top["name"] == "Aruwa Capital Management"
-    assert top["fit_score"] == 96
-    assert top["confidence_score"] == 55  # fit and confidence stay separate
-    assert top["readiness"] == "check_first"  # evidence pack incomplete
-    assert top["last_checked"] == "2026-10-12"
-    assert top["data_age_days"] == 81
-    assert top["needs_human_review"] is True
-    assert all(r["needs_human_review"] for r in link["shortlist"])
-    assert link["derived"]["evidence_completeness"] == pytest.approx(5 / 7, abs=0.001)
-    assert link["derived"]["implied_new_money_ownership"] == pytest.approx(
-        0.1894, abs=0.001)
 
+def test_desktop_demo_has_mind_maps_and_no_matching(demo):
+    summary, out = demo
+    assert "investor_link" not in summary
+    assert summary["mind_maps"]["investor_matching"] is False
+    assert set(summary["mind_maps"]["maps"]) == {
+        "brainstorm", "company", "issues", "model", "valuation"}
+    assert not (out / "fictional-investor-link-report.md").exists()
 
 def test_local_outputs_and_report_honesty(demo):
     summary, out = demo
     for name in ("demo-summary.json", "fictional-demo-report.md",
-                 "fictional-valuation.xlsx", "fictional-valuation-report.md",
-                 "fictional-investor-link-report.md",
+                 "fictional-valuation.xlsx", "fictional-valuation-report.md", "mind-maps.html",
+                 "mind-maps.md", "mind-maps.json",
                  "data-room/fictional-audited-accounts-2025.pdf",
                  "data-room/fictional-management-accounts.docx",
                  "data-room/fictional-bank-statement-scan.pdf"):
@@ -115,7 +104,7 @@ def test_local_outputs_and_report_honesty(demo):
     report = (out / "fictional-demo-report.md").read_text(encoding="utf-8")
     for phrase in ("fictional", "not a certified valuation", "no OCR",
                    "Caught (planted errors and gaps)", "Missed / not checked",
-                   "Still missing", "needs_human_review"):
+                   "Still missing", "no investor matching"):
         assert phrase.lower() in report.lower(), phrase
     # The committed example is exactly what the demo generates.
     committed = (ROOT / "examples" / "fictional-demo-report.md").read_text(
