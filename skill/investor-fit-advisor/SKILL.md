@@ -23,8 +23,10 @@ scripts need `openpyxl` (preinstalled in Claude; elsewhere `pip install openpyxl
   1. **Provided by the user**: their own list of institutions, a term sheet, eligibility rules, any
      checklist. Treat it as authoritative for this case.
   2. **Built-in source-linked starter list** (`SKILL_DIR/scripts/data/funders.json`): 22 institutions
-     researched from public sources with source links, last checked 12 October 2026. All 22 records
-     are still marked `needs_human_review` (7 high, 15 medium confidence): researched, not
+     researched from public sources with source links. Fourteen records were rechecked against
+     funders' own websites on 1 January 2027; eight keep their 12 October 2026 date because a
+     core field could not be verified on the official site (their notes say which). All 22 records
+     are still marked `needs_human_review` (14 high, 8 medium confidence): researched, not
      human-verified. Say so when you present them, and show each record's confidence score.
   3. **Found online** during this conversation: always labelled "found online, not verified".
   When sources disagree, say so, show both values, and follow the user's version.

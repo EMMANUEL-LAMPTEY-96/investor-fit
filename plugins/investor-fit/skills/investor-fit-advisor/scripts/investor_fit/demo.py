@@ -42,7 +42,7 @@ from .valuation import write_excel as write_valuation_excel
 from .valuation import write_report as write_valuation_report
 
 COMPANY = "Fictional Volta Agro Processing Ltd"
-AS_OF = "2026-12-28"
+AS_OF = "2027-01-01"
 REVIEWER = "Demo Reviewer (fictional)"
 # Reviewer-approved metric mapping from extraction labels to register lines.
 METRIC_MAP = {"cost_of_sales": "cogs", "total_equity": "equity"}
