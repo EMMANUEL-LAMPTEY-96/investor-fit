@@ -90,7 +90,7 @@ def test_investor_link_dated_funder_data(demo):
     assert top["confidence_score"] == 55  # fit and confidence stay separate
     assert top["readiness"] == "check_first"  # evidence pack incomplete
     assert top["last_checked"] == "2026-10-12"
-    assert top["data_age_days"] == 77
+    assert top["data_age_days"] == 81
     assert top["needs_human_review"] is True
     assert all(r["needs_human_review"] for r in link["shortlist"])
     assert link["derived"]["evidence_completeness"] == pytest.approx(5 / 7, abs=0.001)

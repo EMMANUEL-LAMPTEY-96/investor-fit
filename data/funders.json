@@ -4,12 +4,28 @@
     "name": "AgDevCo",
     "type": "impact_fund",
     "hq": null,
-    "geographies": ["africa", "GH", "CI"],
-    "sectors": ["agribusiness", "agri_processing"],
-    "stages": ["growth", "mature"],
-    "instruments": ["debt", "quasi_equity", "equity"],
-    "ticket_min_usd": 2000000,
-    "ticket_max_usd": 10000000,
+    "geographies": [
+      "africa",
+      "GH",
+      "CI"
+    ],
+    "sectors": [
+      "agribusiness",
+      "agri_processing"
+    ],
+    "stages": [
+      "early",
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "debt",
+      "quasi_equity",
+      "equity",
+      "working_capital"
+    ],
+    "ticket_min_usd": 3000000,
+    "ticket_max_usd": 15000000,
     "requirements": {
       "min_revenue_usd": null,
       "min_years_operating": null,
@@ -25,17 +41,17 @@
       ]
     },
     "direct_application": true,
-    "how_to_apply": "Email a business overview to investment@agdevco.com.",
+    "how_to_apply": "Contact AgDevCo at info@agdevco.com if the business meets its investment criteria.",
     "apply_url": null,
     "source_urls": [
+      "https://www.agdevco.com/our-approach/",
+      "https://www.agdevco.com/our-approach/what-we-do/",
       "https://www.agdevco.com/our-approach/investment-criteria/",
-      "https://agdevco.com/our-investments/",
-      "https://www.norfund.no/wp-content/uploads/2022/02/AgDevCo-Press-Notice-February-2022.pdf",
-      "https://assets.publishing.service.gov.uk/media/654d37b0c0e068000e1b2d20/african-businesses-seeking-finance-from-the-uk-government.pdf"
+      "https://www.agdevco.com/our-investments/"
     ],
-    "notes": "Ticket range is from AgDevCo's 2022 press notice ('typically US$2m-10m'); a 2023 UK government guide cites $5-15m, so confirm. Portfolio includes Ghana and Côte d'Ivoire agribusinesses.",
-    "confidence": "medium",
-    "last_checked": "2026-10-12",
+    "notes": "Rechecked against AgDevCo's own site 2027-01-01: AgDevCo Growth provides USD 3m-15m loans and equity to early-stage and more established agribusinesses (this record's ticket range). AgDevCo Ventures is a separate USD 1m-3m mezzanine offer for early-stage agribusinesses in East Africa only (Ethiopia, Kenya, Rwanda, Tanzania, Uganda; at least 3 years operating, typically revenue above USD 1m), so it is not merged into this range. Portfolio includes Ghana and Côte d'Ivoire agribusinesses.",
+    "confidence": "high",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -43,12 +59,34 @@
     "name": "Root Capital",
     "type": "impact_lender",
     "hq": null,
-    "geographies": ["GH", "KE", "UG", "RW", "CD", "MX", "GT", "HN", "CR", "NI", "CO", "PE", "ID"],
-    "sectors": ["agribusiness"],
-    "stages": ["early", "growth"],
-    "instruments": ["working_capital", "debt"],
+    "geographies": [
+      "GH",
+      "KE",
+      "UG",
+      "RW",
+      "CD",
+      "MX",
+      "GT",
+      "HN",
+      "CR",
+      "NI",
+      "CO",
+      "PE",
+      "ID"
+    ],
+    "sectors": [
+      "agribusiness"
+    ],
+    "stages": [
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "working_capital",
+      "debt"
+    ],
     "ticket_min_usd": 50000,
-    "ticket_max_usd": 2000000,
+    "ticket_max_usd": 4000000,
     "requirements": {
       "min_revenue_usd": 100000,
       "min_years_operating": 1,
@@ -66,11 +104,11 @@
     "apply_url": "https://rootcapital.org/for-clients/apply-for-services/",
     "source_urls": [
       "https://rootcapital.org/how-to-apply-for-a-loan/",
-      "https://rootcapital.org/?p=25096"
+      "https://rootcapital.org/wp-content/uploads/2026/04/Root-Capital-Inc.-2025-Combined-Financial-Statements-audited.pdf?_gl=1"
     ],
-    "notes": "Ghana is the only West African country on the current eligibility list. Loan range ($50k-$2m) comes from Root Capital's West Africa programme press release, not the current apply page.",
-    "confidence": "medium",
-    "last_checked": "2026-10-12",
+    "notes": "Rechecked against Root Capital's own site 2027-01-01: the apply page lists exactly these 13 countries (Ghana is the only West African one), at least 1 year established, annual revenue at least USD 100,000, strong buyer relationships and positive social/environmental impact. Its audited 2025 financial statements describe loans and lines of credit generally from USD 50,000 to USD 4m, replacing the older USD 2m ceiling.",
+    "confidence": "high",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -78,10 +116,23 @@
     "name": "Shared Interest Society",
     "type": "impact_lender",
     "hq": null,
-    "geographies": ["global", "GH"],
-    "sectors": ["agribusiness", "trade_export"],
-    "stages": ["growth", "mature"],
-    "instruments": ["trade_finance", "working_capital", "debt"],
+    "geographies": [
+      "global",
+      "GH"
+    ],
+    "sectors": [
+      "agribusiness",
+      "trade_export"
+    ],
+    "stages": [
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "trade_finance",
+      "working_capital",
+      "debt"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
@@ -91,22 +142,24 @@
       "export_history_required": true,
       "impact_required": true,
       "other": [
-        "Producers must be registered with a Fair Trade body (e.g. Fairtrade International/FLO, WFTO)",
-        "Positive balance sheet",
+        "Fairtrade certified or a membership organisation (non-certified organisations following fair trade principles may be eligible on assessment)",
+        "Positive capital position / balance sheet",
         "At least one export buyer (producers)",
-        "Lends to producer groups/organisations, not individuals"
+        "Lends to producer groups/organisations, not individuals",
+        "Cannot lend directly in India, Bangladesh, Nepal or Pakistan, and is not currently working in Nigeria, DR Congo, Zimbabwe or Palestine"
       ]
     },
     "direct_application": true,
     "how_to_apply": "Complete the Producer Finance or Buyer Finance application form; regional staff usually visit before approval.",
     "apply_url": "https://shared-interest.com/finance/apply-finance",
     "source_urls": [
-      "https://shared-interest.com/borrow/faqs",
-      "https://shared-interest.com/finance/apply-finance"
+      "https://shared-interest.com/en/borrow/types-finance/criteria",
+      "https://shared-interest.com/gb/borrow/faqs",
+      "https://www.shared-interest.com/en/borrow/types-finance"
     ],
-    "notes": "Offers export credit (up to 60% of order value for commodities), 1-5 year term loans and stock facilities. Has a regional office in Ghana.",
+    "notes": "Rechecked against Shared Interest's own site 2027-01-01: 3 years' trading with financial statements, fair-trade registration/membership, positive capital and an established buyer for producers. Export credit is up to 60% of order value for commodities (80% handcrafts), term loans 1-5 years, plus stock facilities. Regional presence includes Ghana. No ticket range is published, so ticket fields stay blank.",
     "confidence": "high",
-    "last_checked": "2026-10-12",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -114,10 +167,26 @@
     "name": "FMO – MASSIF (Dutch government fund)",
     "type": "dfi",
     "hq": null,
-    "geographies": ["emerging_markets"],
-    "sectors": ["financial_institutions", "agribusiness", "fintech"],
-    "stages": ["startup", "early", "growth"],
-    "instruments": ["on_lending", "debt", "quasi_equity", "equity", "grant"],
+    "geographies": [
+      "emerging_markets"
+    ],
+    "sectors": [
+      "financial_institutions",
+      "agribusiness",
+      "fintech"
+    ],
+    "stages": [
+      "startup",
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "on_lending",
+      "debt",
+      "quasi_equity",
+      "equity",
+      "grant"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
@@ -135,12 +204,11 @@
     "how_to_apply": "SMEs access MASSIF funding through the local financial intermediaries and funds it backs; intermediaries contact FMO directly.",
     "apply_url": null,
     "source_urls": [
-      "https://www.fmo.nl/partner-with-us/massif",
-      "https://www.fmo.nl/agribusiness"
+      "https://www.fmo.nl/partner-with-us/massif"
     ],
-    "notes": "Instruments include seed capital, local-currency debt, mezzanine, direct equity, fund investments and capacity-development grants for investees. FMO also finances larger agribusinesses directly (long-term loans, equity, mezzanine, working capital); no ticket size is published.",
+    "notes": "Rechecked against FMO's own MASSIF page 2027-01-01: mostly low and lower-middle income countries; themes are the unbanked, agriculture and rural livelihoods, women-owned businesses and youth entrepreneurs, and innovations in inclusive business. Instruments run from seed capital, local-currency debt and mezzanine to direct equity, investment funds and capacity-development grants, reaching end-beneficiaries through local financial intermediaries. No ticket size or company-stage range is published, so those fields are indicative only.",
     "confidence": "high",
-    "last_checked": "2026-10-12",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -148,10 +216,21 @@
     "name": "International Finance Corporation (IFC)",
     "type": "dfi",
     "hq": "Washington, DC, United States",
-    "geographies": ["emerging_markets"],
-    "sectors": ["any"],
-    "stages": ["growth", "mature"],
-    "instruments": ["debt", "equity", "quasi_equity"],
+    "geographies": [
+      "emerging_markets"
+    ],
+    "sectors": [
+      "any"
+    ],
+    "stages": [
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "debt",
+      "equity",
+      "quasi_equity"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
@@ -174,9 +253,9 @@
     "source_urls": [
       "https://www.ifc.org/en/what-we-do/products-and-services/how-to-apply-for-financing"
     ],
-    "notes": "SMEs reach IFC money mainly through banks and financial intermediaries that IFC funds. Direct financing suits larger companies only.",
+    "notes": "Rechecked against IFC's own apply page 2027-01-01: the eligibility criteria and the statement that IFC does not lend directly to micro, small and medium enterprises (SMEs reach IFC money through financial intermediaries) are confirmed. That page publishes no ticket range, sector list or stage range, so those fields remain indicative; direct financing suits larger companies.",
     "confidence": "high",
-    "last_checked": "2026-10-12",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -184,10 +263,23 @@
     "name": "Development Bank Ghana (DBG)",
     "type": "dfi",
     "hq": "Accra, Ghana",
-    "geographies": ["GH"],
-    "sectors": ["agribusiness", "manufacturing", "technology"],
+    "geographies": [
+      "GH"
+    ],
+    "sectors": [
+      "agribusiness",
+      "manufacturing",
+      "technology",
+      "healthcare",
+      "education",
+      "logistics",
+      "tourism_hospitality"
+    ],
     "stages": [],
-    "instruments": ["on_lending", "guarantee"],
+    "instruments": [
+      "on_lending",
+      "guarantee"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
@@ -204,12 +296,12 @@
     "how_to_apply": "Apply for a loan at a DBG participating financial institution (partner bank), which on-lends DBG funds.",
     "apply_url": null,
     "source_urls": [
-      "https://en.wikipedia.org/wiki/Development_Bank_Ghana",
-      "https://www.graphic.com.gh/business/business-news/development-bank-pumps-gh-245m-into-smes.html"
+      "https://dbg.com.gh/pcg/",
+      "https://www.dbg.com.gh/wp-content/uploads/filr/2560/DBG-ESMS-POLICY-SUMMARY-1.pdf"
     ],
-    "notes": "Wholesale bank providing medium-to-long-term funding to PFIs. The DBG Guarantee subsidiary de-risks MSME loans via PFIs. Focus sectors also include tourism and housing. The official site (dbg.com.gh) could not be fetched.",
-    "confidence": "medium",
-    "last_checked": "2026-10-12",
+    "notes": "Rechecked against DBG's own site 2027-01-01 (the official site now loads): wholesale medium-to-long-term funding and partial credit guarantees reach MSMEs and small corporates only via participating financial institutions. Priority sectors are agriculture, manufacturing, ICT and high-value services including health, education, transportation and tourism. The guarantee subsidiary's working-capital product covers MSMEs up to USD 5m annual turnover and its CAPEX product small corporates of USD 5m-30m turnover; no per-company ticket range is published.",
+    "confidence": "high",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -217,10 +309,26 @@
     "name": "Ghana Export-Import Bank (GEXIM)",
     "type": "export_credit",
     "hq": null,
-    "geographies": ["GH"],
-    "sectors": ["agribusiness", "agri_processing", "manufacturing", "trade_export"],
-    "stages": ["early", "growth", "mature"],
-    "instruments": ["trade_finance", "working_capital", "debt", "guarantee"],
+    "geographies": [
+      "GH"
+    ],
+    "sectors": [
+      "agribusiness",
+      "agri_processing",
+      "manufacturing",
+      "trade_export"
+    ],
+    "stages": [
+      "early",
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "trade_finance",
+      "working_capital",
+      "debt",
+      "guarantee"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": 10000000,
     "requirements": {
@@ -239,10 +347,9 @@
     "how_to_apply": "Apply through GEXIM offices or its partner financial institutions; contact via the GEXIM website.",
     "apply_url": "https://eximbankghana.com/contact-us/",
     "source_urls": [
-      "https://eximbankghana.com/products/",
-      "https://www.pertamapartners.com/funding/ghana-exim-bank-export-financing-2026"
+      "https://eximbankghana.com/products/"
     ],
-    "notes": "Products include SME banking, export trade working capital and guarantees for SMEs lacking collateral. The 'up to $10m per transaction' figure is from a third-party guide, not the GEXIM site.",
+    "notes": "Rechecked against GEXIM's own products page 2027-01-01: corporate banking for large companies in the export value chain, export-trade working capital, guarantees for SMEs in agriculture, export, services, manufacturing and construction lacking sufficient collateral, and SME banking for export-led growth are confirmed. The USD 10m per-transaction ceiling in ticket_max_usd comes from a third-party guide and could not be verified on the official site, so last_checked is not advanced; confirm the ceiling with GEXIM before relying on it.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -252,10 +359,32 @@
     "name": "Norfund",
     "type": "dfi",
     "hq": null,
-    "geographies": ["west_africa", "GH", "NG", "CI", "SN", "africa", "emerging_markets"],
-    "sectors": ["renewable_energy", "infrastructure", "financial_institutions", "agribusiness", "manufacturing"],
-    "stages": ["growth", "mature"],
-    "instruments": ["equity", "quasi_equity", "debt"],
+    "geographies": [
+      "west_africa",
+      "GH",
+      "NG",
+      "CI",
+      "SN",
+      "africa",
+      "emerging_markets"
+    ],
+    "sectors": [
+      "renewable_energy",
+      "infrastructure",
+      "financial_institutions",
+      "fintech",
+      "agribusiness",
+      "manufacturing"
+    ],
+    "stages": [
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "equity",
+      "quasi_equity",
+      "debt"
+    ],
     "ticket_min_usd": 5000000,
     "ticket_max_usd": null,
     "requirements": {
@@ -274,12 +403,11 @@
     "how_to_apply": "Use the Norfund contact form, choose 'Possible investment' and attach a business plan in English or Norwegian.",
     "apply_url": "https://www.norfund.no/contact-us",
     "source_urls": [
-      "https://www.norfund.no/contact-us",
-      "https://www.norway.no/en/ghana/services-info/doing-business-with-norway/norfund-and-west-africa/"
+      "https://www.norfund.no/contact-us"
     ],
-    "notes": "The Accra office covers West Africa, with focus countries Ghana, Nigeria, Côte d'Ivoire and Senegal. 'Scalable Enterprises' covers food, agribusiness and manufacturing.",
+    "notes": "Rechecked against Norfund's own contact page 2027-01-01: sustainable, profitable private companies in ODA-eligible countries within its sectors (renewable energy, financial inclusion including fintech, scalable enterprises including agribusiness and manufacturing, green infrastructure); minority equity tickets USD 5m-50m with max 35% ownership, senior/subordinated loans from USD 5m with 3-10 year maturity, so ticket_max_usd stays blank. The West Africa focus countries (Ghana, Nigeria, Côte d'Ivoire, Senegal) were not re-verified on that page.",
     "confidence": "high",
-    "last_checked": "2026-10-12",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -287,12 +415,23 @@
     "name": "British International Investment (BII)",
     "type": "dfi",
     "hq": null,
-    "geographies": ["africa"],
-    "sectors": ["any"],
-    "stages": ["growth", "mature"],
-    "instruments": ["equity", "debt"],
+    "geographies": [
+      "africa"
+    ],
+    "sectors": [
+      "any"
+    ],
+    "stages": [
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "equity",
+      "debt",
+      "guarantee"
+    ],
     "ticket_min_usd": 10000000,
-    "ticket_max_usd": 250000000,
+    "ticket_max_usd": null,
     "requirements": {
       "min_revenue_usd": null,
       "min_years_operating": null,
@@ -309,10 +448,10 @@
     "how_to_apply": "Approach BII directly for large deals; smaller businesses reach BII capital via the funds and banks it backs (e.g. AgDevCo).",
     "apply_url": null,
     "source_urls": [
-      "https://assets.publishing.service.gov.uk/media/654d37b0c0e068000e1b2d20/african-businesses-seeking-finance-from-the-uk-government.pdf",
-      "https://www.bii.co.uk/en/our-impact/fund/fund-for-agriculture-finance-in-nigeria-investment-01/"
+      "https://www.bii.co.uk/en/partner-with-us/sector-expertise/food-and-agriculture/",
+      "https://www.bii.co.uk/en/partner-with-us/sector-expertise/manufacturing/"
     ],
-    "notes": "Ticket sizes ($10m-$250m for direct equity and debt) are from a UK government guide, not the BII site. Debt and risk-sharing for SMEs flows through financial institutions.",
+    "notes": "Rechecked against BII's own sector pages 2027-01-01: ticket sizes vary by sector and instrument (for example food and agriculture equity USD 20m-50m+, debt USD 10m-100m+, venture capital USD 2m-5m+; manufacturing equity USD 15m-50m+, debt USD 10m-50m+), and BII also provides guarantees and invests in Africa, South Asia, South East Asia and the Caribbean. The single USD 10m-250m range previously recorded could not be verified on the official site, so ticket_max_usd is cleared and last_checked is not advanced; smaller businesses reach BII capital via the funds and banks it backs.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -322,10 +461,28 @@
     "name": "Injaro Investments – agricultural SME fund",
     "type": "impact_fund",
     "hq": null,
-    "geographies": ["west_africa", "CI", "GH", "NE", "ML"],
-    "sectors": ["agribusiness", "agri_processing"],
-    "stages": ["early", "growth"],
-    "instruments": ["debt", "equity"],
+    "geographies": [
+      "west_africa",
+      "BF",
+      "CI",
+      "GH",
+      "ML",
+      "NE",
+      "SL"
+    ],
+    "sectors": [
+      "agribusiness",
+      "agri_processing"
+    ],
+    "stages": [
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "debt",
+      "quasi_equity",
+      "equity"
+    ],
     "ticket_min_usd": 400000,
     "ticket_max_usd": 4000000,
     "requirements": {
@@ -333,7 +490,7 @@
       "min_years_operating": null,
       "audited_years": null,
       "export_history_required": null,
-      "impact_required": null,
+      "impact_required": true,
       "other": [
         "Mainly family-owned West African SMEs across the agricultural value chain",
         "Targets firms rarely eligible for traditional bank financing"
@@ -343,9 +500,9 @@
     "how_to_apply": "Contact Injaro Investments directly with a business plan.",
     "apply_url": null,
     "source_urls": [
-      "https://proparco.fr/en/carte-des-projets/injaro"
+      "https://www.injaroinvestments.com/fund/iachl"
     ],
-    "notes": "Injaro is a West Africa-focused manager set up in 2009 and is also investment advisor to the ABC Fund. This is an older fund vintage, so confirm it is still investing.",
+    "notes": "Rechecked against Injaro's own IACHL page 2027-01-01: debt, quasi-equity and equity in SMEs along the agricultural value chain in Burkina Faso, Côte d'Ivoire, Ghana, Mali, Niger and Sierra Leone, for poverty alleviation and food security. The USD 400k-4m ticket range and whether this older fund vintage is still investing could not be verified on the official site, so last_checked is not advanced; confirm both with Injaro.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -355,10 +512,41 @@
     "name": "Investisseurs & Partenaires (I&P)",
     "type": "impact_fund",
     "hq": null,
-    "geographies": ["africa", "west_africa", "CI", "GH", "SN", "BF", "ML", "NE", "CM", "KE", "UG", "MG"],
-    "sectors": ["agribusiness", "technology", "financial_institutions", "healthcare", "infrastructure", "education"],
-    "stages": ["startup", "early", "growth"],
-    "instruments": ["equity", "quasi_equity", "debt"],
+    "geographies": [
+      "africa",
+      "west_africa",
+      "CI",
+      "GH",
+      "SN",
+      "BF",
+      "ML",
+      "NE",
+      "CM",
+      "KE",
+      "UG",
+      "MG"
+    ],
+    "sectors": [
+      "agribusiness",
+      "technology",
+      "financial_institutions",
+      "healthcare",
+      "infrastructure",
+      "education",
+      "renewable_energy",
+      "logistics",
+      "manufacturing"
+    ],
+    "stages": [
+      "startup",
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "equity",
+      "quasi_equity",
+      "debt"
+    ],
     "ticket_min_usd": 11000,
     "ticket_max_usd": 5500000,
     "requirements": {
@@ -376,14 +564,12 @@
     "how_to_apply": "Submit a business plan via the 'Submit a Business Plan' page on ietp.com.",
     "apply_url": null,
     "source_urls": [
-      "https://ietp.com/sites/default/files/Poster-2024-EN.pdf",
-      "https://ietp.com/en/node/2119",
-      "https://ietp.com/en/node/2105/",
-      "https://www.eib.org/en/products/equity/funds/i-et-p-afrique-entrepreneurs.htm"
+      "https://www.ietp.com/en/resources/press-release/ip-completes-ipae3-first-closing/",
+      "https://www.ietp.com/en/resources/article/ip-acceleration-finances-25-new-companies-2025/"
     ],
-    "notes": "The overall range is EUR 10k-5m (converted at ~1.1 USD/EUR): EUR 50k-500k via partner funds (e.g. Teranga Capital in Senegal, Comoé Capital in Côte d'Ivoire) and EUR 500k-5m direct via the IPAE funds. Teams are in Ghana, Senegal, Côte d'Ivoire and elsewhere.",
+    "notes": "Rechecked against I&P's own site 2027-01-01: I&P Afrique Entrepreneurs 3 (first close EUR 41m) will invest EUR 1m-5m minority equity or quasi-equity in 15-20 SMEs in West Africa and Madagascar across education, healthcare, energy, agri-food, financial services, logistics and manufacturing; I&P Acceleration seed programmes write much smaller tickets (average initial disbursement about EUR 65k in 2025). The overall EUR 10k-5m span is therefore kept, converted at about 1.1 USD/EUR; teams include Ghana.",
     "confidence": "high",
-    "last_checked": "2026-10-12",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -391,34 +577,50 @@
     "name": "Agri-Business Capital Fund (ABC Fund)",
     "type": "impact_lender",
     "hq": "Luxembourg",
-    "geographies": ["africa", "emerging_markets"],
-    "sectors": ["agribusiness", "financial_institutions"],
-    "stages": ["early", "growth"],
-    "instruments": ["debt", "equity", "on_lending"],
+    "geographies": [
+      "africa",
+      "emerging_markets"
+    ],
+    "sectors": [
+      "agribusiness",
+      "financial_institutions"
+    ],
+    "stages": [
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "debt",
+      "equity",
+      "on_lending",
+      "guarantee",
+      "working_capital"
+    ],
     "ticket_min_usd": 220000,
     "ticket_max_usd": 880000,
     "requirements": {
       "min_revenue_usd": null,
-      "min_years_operating": null,
+      "min_years_operating": 2,
       "audited_years": null,
       "export_history_required": null,
-      "impact_required": null,
+      "impact_required": true,
       "other": [
         "Rural SMEs, farmers' organisations and smallholder groups",
         "Commercially viable ventures creating jobs, especially for youth and women",
-        "Climate-smart projects prioritised"
+        "Climate-smart projects prioritised",
+        "Direct SME criteria include at least 2 years of activity, revenue of at least EUR 180,000, collateral coverage of at least 50% of the loan amount and EBITDA/revenue of at least 5%"
       ]
     },
     "direct_application": true,
     "how_to_apply": "Contact the fund via its website (managed by Bamboo Capital Partners, with Injaro Investments as advisor).",
-    "apply_url": "http://agri-business-capital.com/",
+    "apply_url": "https://agri-business-capital.com/lookingforfunding.html",
     "source_urls": [
-      "https://www.ifad.org/abcfund",
-      "https://www.ifad.org/web/latest/news-detail/asset/41022697"
+      "https://agri-business-capital.com/lookingforfunding.html",
+      "https://agri-business-capital.com/about.html"
     ],
-    "notes": "IFAD-backed. Direct loans run EUR 200k-800k (~USD 220k-880k at ~1.1 USD/EUR); smaller EUR 20k-200k loans go via financial institutions. Ranges are from the fund's launch announcement.",
-    "confidence": "medium",
-    "last_checked": "2026-10-12",
+    "notes": "Rechecked against the ABC Fund's own site 2027-01-01: direct financing for cooperatives, farmer organisations and agribusiness SMEs is working capital EUR 200k-400k, term loans EUR 400k-800k and sub-debt/equity EUR 400k-800k (recorded here at about 1.1 USD/EUR), plus guarantees; financial intermediaries can receive term loans of EUR 1m-4m for on-lending, which is above this record's direct ticket range.",
+    "confidence": "high",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -426,10 +628,24 @@
     "name": "Acumen West Africa",
     "type": "impact_fund",
     "hq": null,
-    "geographies": ["NG", "GH", "SL", "west_africa"],
-    "sectors": ["any"],
-    "stages": ["early"],
-    "instruments": ["equity", "debt"],
+    "geographies": [
+      "NG",
+      "GH",
+      "SL",
+      "west_africa"
+    ],
+    "sectors": [
+      "any"
+    ],
+    "stages": [
+      "startup",
+      "early"
+    ],
+    "instruments": [
+      "equity",
+      "quasi_equity",
+      "debt"
+    ],
     "ticket_min_usd": 250000,
     "ticket_max_usd": 750000,
     "requirements": {
@@ -445,11 +661,11 @@
     },
     "direct_application": true,
     "how_to_apply": "Apply via Acumen's West Africa page.",
-    "apply_url": "https://acumen.org/west-africa",
+    "apply_url": "https://acumen.org/entrepreneurs/",
     "source_urls": [
-      "https://www.startupguide.com/acumen-west-africa"
+      "https://acumen.org/entrepreneurs/"
     ],
-    "notes": "Figures (first investment $250k-$750k) are from a secondary profile of unknown date. Agriculture and renewable energy were earlier focus areas. Confirm the programme is still active.",
+    "notes": "Rechecked against Acumen's own site 2027-01-01: it invests pre-seed to Series A equity, quasi-equity and debt in early-stage social enterprises addressing the needs of people living in poverty, with West Africa activity including agriculture and jobs/skills models. The USD 250k-750k first-investment range and the Nigeria/Ghana/Sierra Leone country list come from a secondary profile and could not be verified on the official site, so last_checked is not advanced; confirm ticket and current country focus with Acumen.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -459,10 +675,24 @@
     "name": "Aruwa Capital Management",
     "type": "pe",
     "hq": null,
-    "geographies": ["NG", "GH"],
-    "sectors": ["healthcare", "fintech", "agri_processing", "consumer", "manufacturing", "education"],
-    "stages": ["growth"],
-    "instruments": ["equity"],
+    "geographies": [
+      "NG",
+      "GH"
+    ],
+    "sectors": [
+      "healthcare",
+      "fintech",
+      "agri_processing",
+      "consumer",
+      "manufacturing",
+      "education"
+    ],
+    "stages": [
+      "growth"
+    ],
+    "instruments": [
+      "equity"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": 5000000,
     "requirements": {
@@ -480,9 +710,9 @@
     "how_to_apply": "Contact Aruwa Capital directly.",
     "apply_url": null,
     "source_urls": [
-      "https://www.avca-africa.org/media/xmobawig/aruwa-capital-management-member-profile-final.pdf"
+      "https://aruwacapital.com/wp-content/uploads/2019/09/Aruwa-Capital-Wemy-Industries-Investment-Press-Release-vF-2.pdf"
     ],
-    "notes": "AVCA profile states an 'average ticket size range below US$5mn'. Growth equity in Nigeria and Ghana; FMCG manufacturing and agri-processing are listed sectors.",
+    "notes": "Rechecked against Aruwa's own site 2027-01-01: equity and equity-linked growth capital for established, fast-growing small to lower mid-market companies in Nigeria and Ghana, gender-lens investing, with sectors including FMCG manufacturing, non-banking financial services and fintech, education and healthcare. The below-USD 5m average ticket comes from an AVCA profile and could not be verified on the official site, so last_checked is not advanced; confirm current ticket range with Aruwa.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -492,10 +722,28 @@
     "name": "Verod Capital Growth Fund III",
     "type": "pe",
     "hq": "Lagos, Nigeria",
-    "geographies": ["west_africa", "NG", "GH", "LR", "SL", "GM"],
-    "sectors": ["manufacturing", "consumer", "education", "financial_institutions", "agri_processing"],
-    "stages": ["growth", "mature"],
-    "instruments": ["equity"],
+    "geographies": [
+      "west_africa",
+      "NG",
+      "GH",
+      "LR",
+      "SL",
+      "GM"
+    ],
+    "sectors": [
+      "manufacturing",
+      "consumer",
+      "education",
+      "financial_institutions",
+      "agri_processing"
+    ],
+    "stages": [
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "equity"
+    ],
     "ticket_min_usd": 5000000,
     "ticket_max_usd": 20000000,
     "requirements": {
@@ -504,15 +752,17 @@
       "audited_years": null,
       "export_history_required": null,
       "impact_required": null,
-      "other": ["High-growth middle-market companies in Anglophone West Africa"]
+      "other": [
+        "High-growth middle-market companies in Anglophone West Africa"
+      ]
     },
     "direct_application": true,
     "how_to_apply": "Contact Verod Capital Partners directly.",
     "apply_url": null,
     "source_urls": [
-      "https://allafrica.com/stories/201809100723.html"
+      "https://www.verod.com/verod-news/verod-capital-invests-in-medplus-nigeria-s-leading-pharmaceutical-retail-chain-to-support-its-growth"
     ],
-    "notes": "Details come from the 2018 AfDB approval of a $15m commitment. The fund may now be fully invested, so check for a successor fund.",
+    "notes": "Rechecked against Verod's own site 2027-01-01: it confirms Verod as a West African private equity firm built in Nigeria and Ghana and Growth Fund III making growth-capital investments, but publishes no Fund III ticket range, sector list or country mandate. Those fields come from the 2018 AfDB approval (USD 5m-20m tickets; Nigeria, Ghana, Liberia, Sierra Leone and the Gambia) and could not be verified on the official site, so last_checked is not advanced; the fund may now be fully invested, so check for a successor fund.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -522,10 +772,20 @@
     "name": "Verod-Kepple Africa Ventures",
     "type": "vc",
     "hq": null,
-    "geographies": ["africa", "NG"],
-    "sectors": ["technology", "fintech"],
-    "stages": ["early", "growth"],
-    "instruments": ["equity"],
+    "geographies": [
+      "africa"
+    ],
+    "sectors": [
+      "technology",
+      "fintech"
+    ],
+    "stages": [
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "equity"
+    ],
     "ticket_min_usd": 1000000,
     "ticket_max_usd": 3000000,
     "requirements": {
@@ -534,15 +794,18 @@
       "audited_years": null,
       "export_history_required": null,
       "impact_required": null,
-      "other": ["Series A and B tech startups"]
+      "other": [
+        "Series A and B tech startups"
+      ]
     },
     "direct_application": true,
     "how_to_apply": "Contact the fund directly.",
     "apply_url": null,
     "source_urls": [
-      "https://techcabal.com/2024/03/06/verod-kepple/"
+      "https://vkav.vc/about-us/",
+      "https://vkav.vc/verod-kepple-africa-ventures-vkav-closes-its-first-fund-at-60m-investing-in-category-defining-founders-tackling-difficult-problems-in-africa/?ref=realisticoptimist.io"
     ],
-    "notes": "The $1m-$3m figure is the average ticket reported by TechCabal in 2024. The predecessor Kepple Africa Ventures wrote $50k-$150k pre-seed/seed cheques. The sector tag 'fintech' is inferred from portfolio examples (e.g. Julaya).",
+    "notes": "Rechecked against VKAV's own site 2027-01-01: a USD 60m pan-African venture fund for tech-enabled, growth-stage companies moving to Series A and B, across digital infrastructure, inefficiency-solver and home-grown innovation themes. No ticket range is published on the official site; the USD 1m-3m figure is a 2024 press-reported average, so last_checked is not advanced. The predecessor Kepple Africa Ventures wrote USD 50k-150k pre-seed/seed cheques.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -552,10 +815,27 @@
     "name": "TLcom Capital (TIDE Africa Fund II)",
     "type": "vc",
     "hq": null,
-    "geographies": ["africa", "NG", "KE"],
-    "sectors": ["fintech", "agribusiness", "healthcare", "education", "consumer", "technology"],
-    "stages": ["early", "growth"],
-    "instruments": ["equity"],
+    "geographies": [
+      "africa",
+      "NG",
+      "KE"
+    ],
+    "sectors": [
+      "fintech",
+      "agribusiness",
+      "healthcare",
+      "education",
+      "consumer",
+      "technology",
+      "logistics"
+    ],
+    "stages": [
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "equity"
+    ],
     "ticket_min_usd": 1000000,
     "ticket_max_usd": 3000000,
     "requirements": {
@@ -564,15 +844,18 @@
       "audited_years": null,
       "export_history_required": null,
       "impact_required": null,
-      "other": ["Primarily seed and Series A tech-enabled companies"]
+      "other": [
+        "Primarily seed and Series A tech-enabled companies"
+      ]
     },
     "direct_application": true,
     "how_to_apply": "Contact TLcom directly.",
     "apply_url": null,
     "source_urls": [
-      "https://techcrunch.com/2024/04/22/tlcom-capital-closes-second-fund-at-154m-to-back-early-stage-startups-across-africa/"
+      "https://www.tlcomcapital.com/perspectives/tlcom-announces-africa-tech-female-founder-summit-2023",
+      "https://www.tlcomcapital.com/perspectives/tlcom-adds-to-tapsi-pre-seed-portfolio"
     ],
-    "notes": "Initial investments of $1m-$3m from the $154m fund; also runs a small pre-seed cheque strategy. Offices in Lagos and Nairobi.",
+    "notes": "Rechecked against TLcom's own site 2027-01-01: pan-African early-stage VC with teams in Nairobi and Lagos, focus on seed and Series A tech-enabled startups across sectors including agriculture, education, fintech and logistics; TIDE Africa Fund II is USD 154m and a separate TAPSI pre-seed vehicle provides up to USD 200,000. The USD 1m-3m initial-investment range could not be verified on the official site, so last_checked is not advanced.",
     "confidence": "medium",
     "last_checked": "2026-10-12",
     "verification_status": "needs_human_review"
@@ -582,10 +865,23 @@
     "name": "Partech Africa II",
     "type": "vc",
     "hq": null,
-    "geographies": ["africa"],
-    "sectors": ["technology", "fintech", "healthcare", "education"],
-    "stages": ["early", "growth"],
-    "instruments": ["equity"],
+    "geographies": [
+      "africa"
+    ],
+    "sectors": [
+      "technology",
+      "fintech",
+      "healthcare",
+      "education"
+    ],
+    "stages": [
+      "startup",
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "equity"
+    ],
     "ticket_min_usd": 1000000,
     "ticket_max_usd": 15000000,
     "requirements": {
@@ -594,18 +890,20 @@
       "audited_years": null,
       "export_history_required": null,
       "impact_required": null,
-      "other": ["Technology-driven companies, Seed to Series B+"]
+      "other": [
+        "Technology-driven companies, Seed to Series B+"
+      ]
     },
     "direct_application": true,
     "how_to_apply": "Contact Partech's Africa team directly.",
     "apply_url": null,
     "source_urls": [
-      "https://www.eib.org/en/products/equity/funds/partech-africa-ii",
-      "https://techcabal.com/2023/02/07/partech-africa-ii-fund/"
+      "https://partechpartners.com/news/doubling-down-on-its-successful-african-strategy-partech-africa-ii-reaches-1st-close-at-245m-above-target-fund-size",
+      "https://partechpartners.com/funds"
     ],
-    "notes": "Initial tickets of USD 1m-15m (EIB fund page). EUR 245m+ fund covering sub-Saharan Africa. Logistics is also a target sector.",
-    "confidence": "medium",
-    "last_checked": "2026-10-12",
+    "notes": "Rechecked against Partech's own site 2027-01-01: Partech Africa II provides USD 1m-15m initial tickets from seed to growth (the funds page states EUR 1m-15m, seed to Series C) to tech-enabled companies across sectors in Africa, leading or co-leading rounds. Sector tags here are examples, not a closed list; logistics and commerce are also covered.",
+    "confidence": "high",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -613,35 +911,50 @@
     "name": "Bank of Industry (BOI) Nigeria",
     "type": "dfi",
     "hq": null,
-    "geographies": ["NG"],
-    "sectors": ["manufacturing", "agri_processing", "technology"],
-    "stages": ["growth", "mature"],
-    "instruments": ["debt", "working_capital", "on_lending"],
+    "geographies": [
+      "NG"
+    ],
+    "sectors": [
+      "manufacturing",
+      "agri_processing",
+      "technology"
+    ],
+    "stages": [
+      "early",
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "debt",
+      "working_capital",
+      "on_lending"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
       "min_revenue_usd": null,
-      "min_years_operating": 3,
+      "min_years_operating": null,
       "audited_years": null,
       "export_history_required": null,
       "impact_required": null,
       "other": [
-        "Registered company or enterprise (no individuals)",
-        "Manufacturing/processing activity (agro-processing, solid minerals, IT, oil & gas, creative industry)",
-        "Collateral required; funds paid to equipment vendors",
-        "Startups considered case by case",
-        "Direct loans start from NGN 5 million"
+        "Registered Nigerian business entity (no individuals)",
+        "Manufacturing/processing and other value-chain activity (including agro-processing)",
+        "Security/collateral and guarantors required, varying by product; equipment finance is secured on the equipment",
+        "Early-stage businesses considered case by case",
+        "Facilities above NGN 10m require three years of audited financial accounts for existing businesses"
       ]
     },
     "direct_application": true,
     "how_to_apply": "Register and apply on the BOI online portal, uploading company registration and supporting documents.",
     "apply_url": "https://apply.boi.ng/register",
     "source_urls": [
-      "https://apply.boi.ng/register"
+      "https://www.boi.ng/who-we-serve/msmes/",
+      "https://www.boi.ng/product-category/smes/"
     ],
-    "notes": "Finances equipment directly. Working capital goes via partner SME-friendly banks, and smaller loans via state matching funds or microfinance banks. The NGN 5m minimum is not converted because of FX volatility.",
+    "notes": "Rechecked against BOI's own site 2027-01-01: bespoke MSME lending (term loans and working capital, plus on-lending through commercial and microfinance banks under the Bottom of the Pyramid programme) to duly registered entities across value chains, with product-specific security. The previous blanket 3-year operating minimum and NGN 5m direct-loan floor could not be verified as general rules on the official site and are removed; criteria are product-specific, so check the exact product before applying.",
     "confidence": "high",
-    "last_checked": "2026-10-12",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -649,10 +962,22 @@
     "name": "Development Bank of Nigeria (DBN)",
     "type": "dfi",
     "hq": null,
-    "geographies": ["NG"],
-    "sectors": ["any"],
-    "stages": ["startup", "early", "growth", "mature"],
-    "instruments": ["on_lending", "guarantee"],
+    "geographies": [
+      "NG"
+    ],
+    "sectors": [
+      "any"
+    ],
+    "stages": [
+      "startup",
+      "early",
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "on_lending",
+      "guarantee"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
@@ -670,12 +995,13 @@
     "how_to_apply": "Ask a DBN participating bank or microfinance bank for a DBN-funded loan; the PFI assesses you and applies to DBN.",
     "apply_url": "https://www.devbankng.com/get-a-Loan",
     "source_urls": [
-      "https://www.devbankng.com/get-a-Loan",
+      "https://www.devbankng.com/faqs",
+      "https://www.devbankng.com/pfi",
       "https://www.devbankng.com/"
     ],
-    "notes": "Wholesale lender with 84 PFIs (Dec 2025). Tenor up to 10 years with up to 18 months moratorium. Also offers partial credit guarantees to PFIs.",
+    "notes": "Rechecked against DBN's own site 2027-01-01: DBN does not lend directly to businesses; loans are channelled through 83 participating financial institutions that carry out credit evaluation, with partial credit guarantees also available. Tenor is up to 10 years with up to 18 months moratorium on principal for working-capital and investment projects. No per-company ticket range is published.",
     "confidence": "high",
-    "last_checked": "2026-10-12",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -683,10 +1009,20 @@
     "name": "African Development Bank – Affirmative Finance Action for Women in Africa (AFAWA)",
     "type": "dfi",
     "hq": null,
-    "geographies": ["africa"],
-    "sectors": ["any"],
-    "stages": ["early", "growth"],
-    "instruments": ["guarantee", "on_lending"],
+    "geographies": [
+      "africa"
+    ],
+    "sectors": [
+      "any"
+    ],
+    "stages": [
+      "early",
+      "growth"
+    ],
+    "instruments": [
+      "guarantee",
+      "on_lending"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
@@ -694,18 +1030,21 @@
       "min_years_operating": null,
       "audited_years": null,
       "export_history_required": null,
-      "impact_required": null,
-      "other": ["Women-led SMEs"]
+      "impact_required": true,
+      "other": [
+        "Women-led SMEs"
+      ]
     },
     "direct_application": false,
     "how_to_apply": "Women-led SMEs borrow from AFAWA partner banks and financial institutions, which receive AfDB risk-sharing guarantees.",
     "apply_url": null,
     "source_urls": [
-      "https://african.business/2024/04/partner-content/afawa-fast-tracks-lending-to-women-led-businesses"
+      "https://afawa.afdb.org/institutional-partners",
+      "https://www.afdb.org/en/news-and-events/mobilising-africas-development-financing-scale-inside-story-ecobanks-transformation-afawa-93295"
     ],
-    "notes": "The Guarantee for Growth programme covers up to 75% of lending risk for partner institutions in some cases. No partner banks in Ghana, Nigeria, Côte d'Ivoire or Senegal were named in the source.",
-    "confidence": "medium",
-    "last_checked": "2026-10-12",
+    "notes": "Rechecked against AfDB's own AFAWA pages 2027-01-01: women-led SMEs borrow from partner financial institutions whose lending is de-risked by AFAWA guarantees (Guarantee for Growth covers up to 75% of risk on loans to women-led businesses in the Ecobank case); AfDB reports partnerships with more than 200 financial institutions channelling more than USD 3.1bn to women-led businesses. No per-company ticket or stage range is published, so stage tags are indicative; partner availability varies by country.",
+    "confidence": "high",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   },
   {
@@ -713,10 +1052,29 @@
     "name": "Afreximbank – Export SME Development Programme (ESDP)",
     "type": "dfi",
     "hq": null,
-    "geographies": ["africa"],
-    "sectors": ["agribusiness", "manufacturing", "healthcare", "technology", "trade_export"],
-    "stages": ["growth", "mature"],
-    "instruments": ["on_lending", "working_capital"],
+    "geographies": [
+      "africa"
+    ],
+    "sectors": [
+      "agribusiness",
+      "manufacturing",
+      "healthcare",
+      "technology",
+      "trade_export",
+      "logistics",
+      "renewable_energy",
+      "consumer",
+      "tourism_hospitality",
+      "media_creative"
+    ],
+    "stages": [
+      "growth",
+      "mature"
+    ],
+    "instruments": [
+      "on_lending",
+      "working_capital"
+    ],
     "ticket_min_usd": null,
     "ticket_max_usd": null,
     "requirements": {
@@ -725,18 +1083,19 @@
       "audited_years": null,
       "export_history_required": null,
       "impact_required": null,
-      "other": ["SMEs in export-oriented sectors"]
+      "other": [
+        "SMEs in export-oriented sectors"
+      ]
     },
     "direct_application": false,
     "how_to_apply": "SMEs access ESDP funds through Afreximbank's local partner banks (e.g. Ecobank in Zimbabwe).",
     "apply_url": null,
     "source_urls": [
-      "https://www.gtreview.com/news/africa/afreximbank-expands-sme-trade-finance-push-with-zimbabwe-facility/",
-      "https://www.ecofinagency.com/news-finances/1905-55721-afreximbank-expands-zimbabwe-sme-export-financing-under-afcfta-push"
+      "https://sme-portal.afreximbank.net/"
     ],
-    "notes": "Provides working capital and capex lines to banks for export SMEs, plus export-readiness support. No West African partner banks were confirmed. The official site could not be fetched.",
-    "confidence": "medium",
-    "last_checked": "2026-10-12",
+    "notes": "Rechecked against Afreximbank's own SME portal 2027-01-01: the Export SME Development Programme provides wholesale financing to financial intermediaries for on-lending to export-oriented SMEs, plus capacity building and market access, across sectors including agribusiness, manufacturing, renewable energy, creative industries, hospitality, logistics, healthcare, technology/fintech and consumer goods. No per-company ticket or stage range is published, so stage tags are indicative; access is through partner financial institutions and availability varies by country.",
+    "confidence": "high",
+    "last_checked": "2027-01-01",
     "verification_status": "needs_human_review"
   }
 ]

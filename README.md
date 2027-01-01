@@ -131,10 +131,12 @@ a local folder; GitHub holds code, docs and fictional examples only.
    valuation**.
 5. **Investor-fit link** connects capital sought, model and valuation outputs
    to the dated funder list. Fit and confidence are scored separately; unknown
-   criteria earn zero fit points. The built-in records were last checked on
-   12 October 2026 and all still carry `needs_human_review` status, so recheck
-   and confirm criteria directly before relying on them (they cross 90 days
-   old around 10 January 2027).
+   criteria earn zero fit points. Fourteen built-in records were rechecked
+   against funders' own websites on 1 January 2027; eight keep their
+   12 October 2026 date because a core field (usually the ticket range)
+   could not be verified on the funder's official site, and their notes say
+   so. All 22 still carry `needs_human_review` status, so confirm criteria
+   directly before relying on them.
 
 Run the fictional end-to-end demo — one invented company with planted errors
 (a gross-profit line that does not add up, a balance sheet that does not
@@ -206,7 +208,9 @@ positive profit, with no loss carry-forward. No dividends. Full list:
 
 22 source-linked starter records, strongest on Ghana, Nigeria and Côte d'Ivoire: DFIs, export credit
 agencies, impact lenders and funds, and VC/PE. Each record has source links, a confidence level
-(7 high, 15 medium) and a `last_checked` date (all 12 October 2026). **All 22 records are still
+(14 high, 8 medium) and a `last_checked` date (14 records rechecked against
+funders' own websites on 1 January 2027; 8 keep 12 October 2026 because a core
+field could not be verified on the official site). **All 22 records are still
 marked `needs_human_review`**: they were researched from public sources, not yet confirmed by a
 human reviewer, so treat criteria as indicative and confirm with the funder. The confidence score
 in match results reflects this. (`data/funders.json`; `python scripts/export_review_sheet.py`
@@ -245,8 +249,9 @@ or `Dockerfile`. The skill does not need it.
   weights or forecast drivers autonomously, and it performs no OCR: scanned documents are
   flagged for OCR/manual entry. Its valuation output is a reviewed range, not a certified
   valuation.
-- Funder records are dated (all last checked 12 October 2026) and marked
-  `needs_human_review`; recheck them before relying on any criterion.
+- Funder records are dated (14 rechecked 1 January 2027, 8 still
+  12 October 2026 where a core field is unverified on the funder's own site)
+  and marked `needs_human_review`; recheck them before relying on any criterion.
 - **This is not financial or investment advice.** Always confirm requirements with the funder.
 
 ## Licence

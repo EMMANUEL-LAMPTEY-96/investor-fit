@@ -1,6 +1,6 @@
 # Fictional end-to-end demo — Fictional Volta Agro Processing Ltd
 
-As of 2026-12-28. Every figure, document, comparable and approval in this demo is fictional. Reviewed range only: not a certified valuation, not financial or investment advice.
+As of 2027-01-01. Every figure, document, comparable and approval in this demo is fictional. Reviewed range only: not a certified valuation, not financial or investment advice.
 
 ## Chain
 
@@ -22,16 +22,16 @@ As of 2026-12-28. Every figure, document, comparable and approval in this demo i
 
 | Rank | Funder | Fit | Coverage | Confidence | Readiness | Data age | Needs human review |
 |---:|---|---:|---:|---:|---|---:|---|
-| 1 | Aruwa Capital Management | 96 | 100% | 55 | check_first | 77d (fresh) | True |
-| 2 | Investisseurs & Partenaires (I&P) | 86 | 100% | 70 | check_first | 77d (fresh) | True |
-| 3 | Root Capital | 85 | 100% | 50 | check_first | 77d (fresh) | True |
-| 4 | Ghana Export-Import Bank (GEXIM) | 81 | 85% | 50 | check_first | 77d (fresh) | True |
-| 5 | Injaro Investments – agricultural SME fund | 80 | 85% | 55 | check_first | 77d (fresh) | True |
-| 6 | Shared Interest Society | 68 | 80% | 55 | check_first | 77d (fresh) | True |
-| 7 | Agri-Business Capital Fund (ABC Fund) | 63 | 85% | 50 | check_first | 77d (fresh) | True |
-| 8 | FMO – MASSIF (Dutch government fund) | 59 | 80% | 60 | check_first | 77d (fresh) | True |
-| 9 | Acumen West Africa | 53 | 70% | 50 | check_first | 77d (fresh) | True |
-| 10 | TLcom Capital (TIDE Africa Fund II) | 51 | 85% | 60 | not_yet | 77d (fresh) | True |
+| 1 | Aruwa Capital Management | 96 | 100% | 55 | check_first | 81d (fresh) | True |
+| 2 | Injaro Investments – agricultural SME fund | 95 | 100% | 55 | check_first | 81d (fresh) | True |
+| 3 | Root Capital | 87 | 100% | 65 | check_first | 0d (fresh) | True |
+| 4 | Investisseurs & Partenaires (I&P) | 86 | 100% | 70 | check_first | 0d (fresh) | True |
+| 5 | Ghana Export-Import Bank (GEXIM) | 81 | 85% | 50 | check_first | 81d (fresh) | True |
+| 6 | Agri-Business Capital Fund (ABC Fund) | 78 | 100% | 65 | check_first | 0d (fresh) | True |
+| 7 | Shared Interest Society | 68 | 80% | 55 | check_first | 0d (fresh) | True |
+| 8 | FMO – MASSIF (Dutch government fund) | 59 | 80% | 60 | check_first | 0d (fresh) | True |
+| 9 | Acumen West Africa | 53 | 70% | 50 | check_first | 81d (fresh) | True |
+| 10 | TLcom Capital (TIDE Africa Fund II) | 51 | 85% | 60 | not_yet | 81d (fresh) | True |
 
 ## Caught (planted errors and gaps)
 
